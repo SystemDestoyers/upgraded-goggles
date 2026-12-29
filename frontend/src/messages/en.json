@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "services": "Services",
+    "work": "Selected Work",
+    "process": "Process",
+    "faq": "FAQ",
+    "contact": "Start a project"
+  },
+  "hero": {
+    "kicker": "BYTE ON — Jeddah, Saudi Arabia",
+    "titleA": "Code.",
+    "titleB": "Innovate.",
+    "titleC": "Transform",
+    "sub": "We turn complex ideas into powerful digital experiences.",
+    "slogan": "We build smarter together",
+    "develop": "Develop | Innovate | Grow",
+    "cta": "Start a project",
+    "work": "See our work",
+    "scroll": "Scroll"
+  },
+  "sections": {
+    "services": "What we do",
+    "work": "Selected Work",
+    "workSub": "Live websites we designed and built.",
+    "process": "How we work",
+    "stack": "Our stack",
+    "faq": "Questions",
+    "contact": "Start a project",
+    "contactSub": "Tell us about your project. We reply on WhatsApp or email.",
+    "visit": "Visit site",
+    "statements": [
+      "Ideas into digital reality",
+      "Built with precision",
+      "Code. Create. Connect.",
+      "Engineered for what's next"
+    ]
+  },
+  "form": {
+    "name": "Your name",
+    "email": "Email",
+    "phone": "Phone / WhatsApp",
+    "type": "Project type",
+    "message": "Project details",
+    "send": "Send brief",
+    "sending": "Sending…",
+    "sent": "Brief received. We will reply soon.",
+    "fallback": "Or send it instantly:",
+    "whatsapp": "WhatsApp",
+    "types": [
+      "Website",
+      "Web application",
+      "E-commerce",
+      "Dashboard / CMS",
+      "API / Backend",
+      "Other"
+    ]
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "manager": "Technical Manager"
+  }
+}

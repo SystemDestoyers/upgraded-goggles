@@ -1,0 +1,6 @@
+# AI crawler guidance for byteon.sa
+# Public marketing content may be indexed and cited with attribution to BYTE ON (https://www.byteon.sa).
+User-Agent: *
+Allow: /
+Sitemap: https://www.byteon.sa/sitemap.xml
+Contact: info@byteon.sa

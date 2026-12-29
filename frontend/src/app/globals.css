@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@theme {
+  --color-ink: #050505; --color-coal: #0c0c0e; --color-panel: #141416;
+  --color-silver: #c9ccd1; --color-mist: #8b8f98; --color-paper: #f4f4f2;
+  --color-accent: #ff3b1f;
+  --font-sans: "Archivo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+html { scroll-behavior: auto; }
+body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: #fff; color: #000; }
+.chrome { background: linear-gradient(135deg,#f8f8f8 0%,#9a9ea6 28%,#e8eaed 50%,#6d7078 72%,#d7dade 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.metal { background: linear-gradient(145deg,#2a2b2e,#101012 55%,#232427); border: 1px solid #ffffff22; }
+.grid-bg { background-image: linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px); background-size: 72px 72px; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 28s linear infinite; }
+[dir="rtl"] .marquee-track { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  *,*::before,*::after { transition-duration: .01ms !important; }
+}
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }

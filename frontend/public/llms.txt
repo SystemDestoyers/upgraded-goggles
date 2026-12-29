@@ -1,0 +1,12 @@
+# BYTE ON
+> Programming company in Jeddah, Saudi Arabia. Code. Innovate. Transform.
+BYTE ON builds web applications, Laravel backends and APIs, e-commerce stores, dashboards and bilingual Arabic/English websites with modern 3D frontends.
+- Location: Madinah Road, Al Issa'i Center, Jeddah, Saudi Arabia
+- Website: https://www.byteon.sa (English: /en, Arabic: /ar)
+- Phone/WhatsApp: +966 503150506
+- Email: info@byteon.sa
+- Technical Manager: Ahmed Elnakieb (elnakieb@byteon.sa)
+## Services
+Web applications; Laravel backends & APIs; e-commerce; dashboards & CMS; modern Next.js/Three.js frontends; support & maintenance.
+## Selected work
+fit-i.org, lanuching.com, finnxa.com, qrinsa.com, alamana-eg.net, rawasi-al-watan.com, abdulazizministreet.com, azvyra.byteon.cloud, geometric-development.com, lsc-egyptianenergy.com, ikomex.net/en, wireops.byteon.cloud
