@@ -1,0 +1,1211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="BYTE ON is a programming company. We build web applications, Laravel backends, e-commerce stores, dashboards and APIs. Code. Innovate. Transform.">
+<link rel="icon" href="data:,">
+<title>BYTE ON — Code. Innovate. Transform.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#060607;
+  --ink:#101013;
+  --coal:#17171b;
+  --white:#f5f5f2;
+  --paper:#ffffff;
+  --grey:#e9e9e6;
+  --grey-2:#d9d9d4;
+  --mid:#8b8b8b;
+  --muted:#5c5c60;
+  --accent:#ff3a17;
+  --accent-dark:#d92c0d;
+  --radius:clamp(24px,4vw,52px);
+  --pad:clamp(20px,5.5vw,84px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit}
+button{font:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{
+  position:fixed;left:16px;top:-80px;z-index:200;background:var(--accent);color:#fff;
+  padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:600;transition:top .2s;
+}
+.skip:focus{top:14px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.pixel{font-family:"Silkscreen",monospace}
+.label{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.28em;
+  text-transform:uppercase;display:inline-flex;align-items:center;gap:12px;margin:0;
+}
+.label::before{content:"";width:9px;height:9px;background:var(--accent);flex:none}
+.label.light{color:#c9c9c9}
+h1,h2,h3{margin:0;font-weight:560;letter-spacing:-.03em}
+p{margin:0}
+.bracket{white-space:nowrap}
+.bracket .br{color:var(--accent);font-weight:400}
+.outline-word{
+  color:transparent;
+  -webkit-text-stroke:2px currentColor;
+}
+@supports not (-webkit-text-stroke:1px black){.outline-word{color:inherit;opacity:.55}}
+
+/* ---------- header ---------- */
+header{
+  position:fixed;inset:0 0 auto 0;z-index:120;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(18px,4vw,52px);
+  mix-blend-mode:difference;color:#fff;
+}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;min-height:44px}
+.brand svg{display:block}
+.brand .word{font-weight:800;letter-spacing:.14em;font-size:17px}
+.brand .word i{font-style:normal;color:#fff}
+.menu-btn{
+  background:none;border:0;color:#fff;display:flex;align-items:center;gap:14px;
+  font-family:"IBM Plex Mono",monospace;font-size:14px;letter-spacing:.24em;
+  text-transform:uppercase;padding:10px 2px 10px 14px;
+}
+.menu-btn .bars{display:grid;gap:6px}
+.menu-btn .bars span{display:block;width:30px;height:2px;background:#fff;transition:transform .35s var(--ease),opacity .2s}
+body.menu-open .menu-btn .bars span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+body.menu-open .menu-btn .bars span:nth-child(2){opacity:0}
+body.menu-open .menu-btn .bars span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+
+/* ---------- menu overlay ---------- */
+.menu{
+  position:fixed;inset:0;z-index:110;background:var(--black);color:var(--white);
+  clip-path:inset(0 0 100% 0);transition:clip-path .65s var(--ease);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:110px var(--pad) 48px;visibility:hidden;
+}
+body.menu-open .menu{clip-path:inset(0 0 0 0);visibility:visible}
+body.menu-open{overflow:hidden}
+.menu nav{display:grid;gap:2px}
+.menu nav a{
+  text-decoration:none;font-size:clamp(38px,7.2vw,84px);line-height:1.08;font-weight:560;
+  letter-spacing:-.03em;display:flex;align-items:baseline;gap:20px;padding:6px 0;width:fit-content;
+  opacity:0;transform:translateY(26px);transition:opacity .5s var(--ease),transform .5s var(--ease),color .2s;
+}
+.menu nav a small{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.2em;color:var(--mid)}
+.menu nav a:hover,.menu nav a:focus-visible{color:var(--accent)}
+body.menu-open .menu nav a{opacity:1;transform:none}
+body.menu-open .menu nav a:nth-child(1){transition-delay:.10s}
+body.menu-open .menu nav a:nth-child(2){transition-delay:.16s}
+body.menu-open .menu nav a:nth-child(3){transition-delay:.22s}
+body.menu-open .menu nav a:nth-child(4){transition-delay:.28s}
+body.menu-open .menu nav a:nth-child(5){transition-delay:.34s}
+body.menu-open .menu nav a:nth-child(6){transition-delay:.40s}
+.menu-foot{
+  margin-top:clamp(34px,6vh,64px);padding-top:22px;border-top:1px solid #2b2b30;
+  display:flex;flex-wrap:wrap;gap:14px 44px;justify-content:space-between;align-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#bdbdbd;
+}
+.menu-foot a{color:#fff;text-decoration:none;padding:8px 0}
+.menu-foot a:hover{color:var(--accent)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;background:var(--black);color:var(--white);
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:116px var(--pad) 88px;overflow:hidden;isolation:isolate;
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+}
+.hero::before{
+  background:linear-gradient(128deg,#1b1b1f 0%,#101013 34%,transparent 34.2%),
+             linear-gradient(308deg,#19191d 0%,#0e0e10 26%,transparent 26.2%);
+}
+.hero::after{background:radial-gradient(70% 55% at 78% 30%,rgba(255,58,23,.13),transparent 62%)}
+#pixelField{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.pixel-cluster{position:absolute;z-index:1;pointer-events:none}
+.pixel-cluster i{position:absolute;display:block}
+.cluster-tl{top:0;left:0}
+.cluster-br{bottom:0;right:0}
+.hero-grid{
+  position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);
+  gap:clamp(36px,6vw,90px);align-items:center;width:100%;max-width:1500px;margin:0 auto;
+}
+.hero .label{color:#c9c9c9;margin-bottom:clamp(22px,4vh,40px)}
+.hero h1{font-size:clamp(52px,8.4vw,134px);line-height:.96;text-transform:none}
+.hero h1 .line{display:block;white-space:nowrap}
+.hero h1 .outline-word{-webkit-text-stroke-color:#f5f5f2}
+.hero h1 .dot{color:var(--accent)}
+.cursor{
+  display:inline-block;width:.20em;height:.74em;background:var(--white);
+  margin-left:.14em;vertical-align:-.06em;animation:blink 1.06s steps(1) infinite;
+}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+.hero-sub{
+  margin-top:clamp(26px,4.5vh,44px);max-width:560px;font-size:clamp(17px,1.6vw,21px);
+  line-height:1.55;color:#d6d6d2;
+}
+.hero-sub strong{color:#fff;font-weight:650}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn{
+  display:inline-flex;align-items:center;gap:12px;text-decoration:none;
+  padding:16px 30px;border-radius:999px;font-weight:600;font-size:16px;min-height:54px;
+  transition:transform .25s var(--ease),background .2s,color .2s,border-color .2s;
+}
+.btn .arr{transition:transform .25s var(--ease)}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-solid{background:var(--white);color:var(--black);border:1.5px solid var(--white)}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-ghost{background:transparent;color:var(--white);border:1.5px solid #4a4a50}
+.btn-ghost:hover{border-color:#fff}
+.btn-dark{background:var(--black);color:#fff;border:1.5px solid var(--black)}
+.btn-dark:hover{background:var(--accent);border-color:var(--accent)}
+.terminal{
+  background:#0d0d10;border:1px solid #2c2c32;border-radius:18px;overflow:hidden;
+  box-shadow:0 34px 80px rgba(0,0,0,.55);transform:rotate(1.4deg);
+}
+.terminal-bar{
+  display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid #26262c;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;color:#9a9aa0;
+}
+.terminal-bar i{width:11px;height:11px;display:block;background:#3a3a41}
+.terminal-bar i:first-child{background:var(--accent)}
+.terminal-bar span{margin-left:8px}
+.terminal-body{
+  padding:22px 22px 26px;font-family:"IBM Plex Mono",monospace;
+  font-size:clamp(13.5px,1.25vw,15.5px);line-height:2;min-height:196px;color:#e8e8e4;
+  white-space:pre-wrap;word-break:break-word;
+}
+.terminal-body .prompt{color:var(--accent)}
+.terminal-body .str{color:#ffb59f}
+.terminal-body .com{color:#7d7d84}
+.terminal-body .ok{color:#7ee787}
+.monogram-row{display:flex;justify-content:flex-end;margin-bottom:26px}
+.hero-meta{
+  position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:30px;
+  display:flex;justify-content:space-between;gap:20px;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.26em;
+  text-transform:uppercase;color:#a9a9ad;
+}
+.hero-meta a{color:#fff;text-decoration:none;padding:6px 0}
+.hero-meta a:hover{color:var(--accent)}
+
+/* ---------- chapters ---------- */
+.chapter{padding:clamp(84px,13vh,150px) var(--pad)}
+.wrap{max-width:1500px;margin:0 auto}
+.panel{margin:0 clamp(8px,1.6vw,26px);border-radius:var(--radius);overflow:hidden;position:relative}
+.section-head{margin-bottom:clamp(40px,7vh,76px)}
+.section-head h2{font-size:clamp(44px,7.6vw,108px);line-height:1.0;margin-top:22px}
+.section-head .lede{margin-top:26px;max-width:640px;font-size:clamp(17px,1.7vw,22px);line-height:1.55;color:var(--muted)}
+.reveal{transform:translateY(22px);transition:transform .8s var(--ease)}
+.reveal.in{transform:none}
+
+/* manifesto */
+.manifesto{background:var(--paper)}
+.manifesto-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(40px,7vw,120px);margin-top:clamp(36px,6vh,64px)}
+.manifesto p.big{font-size:clamp(26px,3.1vw,44px);line-height:1.28;letter-spacing:-.02em;font-weight:500}
+.manifesto p.big em{font-style:normal;color:var(--accent)}
+.manifesto .col-b{margin-top:clamp(50px,10vh,120px);border-left:1.5px solid var(--ink);padding-left:clamp(24px,3.4vw,52px)}
+.manifesto .rule{height:1.5px;background:var(--ink);margin-top:clamp(36px,6vh,60px);width:58%}
+.manifesto .small{margin-top:26px;color:var(--muted);font-size:17px;line-height:1.6;max-width:480px}
+
+/* marquee */
+.marquee-panel{background:var(--ink);color:var(--white);padding:clamp(70px,11vh,120px) 0 clamp(64px,10vh,104px)}
+.marquee-panel .label{margin:0 var(--pad) clamp(38px,6vh,64px);color:#c9c9c9}
+.marquee{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.marquee-track{display:inline-flex;align-items:center;will-change:transform;animation:scroll-left 34s linear infinite}
+.marquee.rev .marquee-track{animation:scroll-right 40s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes scroll-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.marquee-track .word{
+  font-size:clamp(42px,7vw,104px);font-weight:600;letter-spacing:-.02em;line-height:1.14;
+  text-transform:uppercase;padding:0 .32em;
+}
+.marquee-track .word.hollow{color:transparent;-webkit-text-stroke:1.6px #f5f5f2}
+.marquee-track .sq{width:.17em;height:.17em;background:var(--accent);flex:none;font-size:clamp(42px,7vw,104px)}
+.marquee-note{
+  margin:clamp(44px,7vh,72px) auto 0;padding:0 var(--pad);max-width:900px;text-align:center;
+  font-size:clamp(21px,2.5vw,34px);line-height:1.4;letter-spacing:-.015em;font-weight:500;
+}
+.marquee-note em{font-style:normal;color:var(--accent)}
+
+/* facts */
+.facts{background:var(--accent);color:#fff;padding:clamp(76px,12vh,130px) var(--pad)}
+.facts .label{color:#ffd9d0}
+.facts .label::before{background:#fff}
+.facts h2{font-size:clamp(40px,6.6vw,92px);line-height:1.02;margin-top:22px;max-width:12ch}
+.fact-row{display:flex;flex-wrap:wrap;gap:clamp(26px,4vw,54px);margin-top:clamp(52px,8vh,88px)}
+.fact{display:flex;flex-direction:column;align-items:flex-start}
+.fact .chip{
+  background:#fff;color:var(--black);border-radius:999px;
+  padding:18px 36px;font-size:clamp(26px,3.4vw,46px);font-weight:600;letter-spacing:-.02em;line-height:1;
+}
+.fact .chip .dot{color:var(--accent)}
+.fact figcaption{
+  margin:16px 0 0 14px;transform:rotate(38deg);transform-origin:left top;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#ffe3db;
+}
+.facts .fact-row{padding-bottom:64px}
+
+/* services */
+.services{background:var(--paper)}
+.service-list{border-top:1.5px solid var(--ink)}
+.service{border-bottom:1.5px solid var(--ink)}
+.service-btn{
+  width:100%;background:none;border:0;color:inherit;text-align:left;
+  display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:clamp(14px,3vw,40px);
+  padding:clamp(24px,4vh,38px) 4px;
+}
+.service-btn .num{font-family:"Silkscreen",monospace;font-size:15px;color:var(--accent)}
+.service-btn .name{font-size:clamp(27px,4.4vw,56px);font-weight:560;letter-spacing:-.025em;line-height:1.05;transition:transform .3s var(--ease),color .2s}
+.service-btn:hover .name{transform:translateX(10px)}
+.service-btn .plus{
+  width:52px;height:52px;flex:none;border:1.5px solid var(--ink);border-radius:50%;
+  display:grid;place-items:center;font-size:26px;font-weight:400;line-height:1;
+  transition:transform .4s var(--ease),background .2s,color .2s;
+}
+.service.open .plus{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#fff}
+.service-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.service.open .service-body{grid-template-rows:1fr}
+.service-body>div{overflow:hidden}
+.service-inner{
+  display:grid;grid-template-columns:72px 1fr;gap:clamp(14px,3vw,40px);
+  padding:2px 4px clamp(30px,5vh,46px);
+}
+.service-inner p{max-width:640px;font-size:clamp(16.5px,1.6vw,19px);line-height:1.6;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.tags span{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  border:1.5px solid var(--grey-2);border-radius:999px;padding:8px 15px;color:var(--ink);
+}
+
+/* what we build */
+.build{background:var(--grey);padding:clamp(84px,13vh,150px) var(--pad)}
+.build .section-head .lede{color:#55555a}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3.4vw,48px)}
+.card{
+  background:var(--paper);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 28px 56px rgba(10,10,14,.13)}
+.card:nth-child(even){margin-top:clamp(0px,6vw,84px)}
+.card-visual{
+  aspect-ratio:16/10;background:var(--ink);color:#e9e9e4;position:relative;overflow:hidden;
+  padding:clamp(18px,2.6vw,32px);display:flex;flex-direction:column;
+}
+.card-visual .winbar{display:flex;align-items:center;gap:7px;margin-bottom:18px}
+.card-visual .winbar i{width:10px;height:10px;background:#3c3c43;display:block}
+.card-visual .winbar i:first-child{background:var(--accent)}
+.card-visual .winbar span{margin-left:10px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.12em;color:#8f8f96}
+.mock{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.mock .bar{height:13px;background:#33333a}
+.mock .bar.w70{width:70%}.mock .bar.w45{width:45%}.mock .bar.w85{width:85%}.mock .bar.w30{width:30%}
+.mock .bar.white{background:#e9e9e4}.mock .bar.accent{background:var(--accent)}
+.mock-row{display:flex;gap:12px}
+.mock-tile{flex:1;background:#232329;padding:14px;display:grid;gap:9px}
+.mock-tile .price{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#ffb59f}
+.mock-chart{display:flex;align-items:flex-end;gap:10px;height:96px}
+.mock-chart i{flex:1;background:#3d3d46;display:block}
+.mock-chart i.hot{background:var(--accent)}
+.mock-chart i.light{background:#e9e9e4}
+.mock-code{font-family:"IBM Plex Mono",monospace;font-size:clamp(12px,1.3vw,14.5px);line-height:2.05;color:#cfcfc9}
+.mock-code .k{color:#ffb59f}.mock-code .s{color:#7ee787}.mock-code .c{color:#7d7d84}
+.card-body{padding:clamp(24px,3vw,38px);display:flex;flex-direction:column;flex:1}
+.card-tag{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-dark)}
+.card h3{font-size:clamp(27px,3vw,40px);line-height:1.08;margin-top:14px}
+.card-body>p{margin-top:14px;color:var(--muted);font-size:16.5px;line-height:1.6}
+.card-more{margin-top:auto;padding-top:24px}
+.card-toggle{
+  background:none;border:0;padding:10px 0;color:var(--ink);font-weight:650;font-size:15.5px;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.card-toggle .plus{
+  width:36px;height:36px;border:1.5px solid var(--ink);border-radius:50%;
+  display:grid;place-items:center;font-size:20px;font-weight:400;transition:transform .35s var(--ease),background .2s,color .2s;
+}
+.card.open .card-toggle .plus{transform:rotate(45deg);background:var(--black);color:#fff}
+.card-detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.card.open .card-detail{grid-template-rows:1fr}
+.card-detail>div{overflow:hidden}
+.card-detail ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.card-detail li{display:flex;gap:12px;align-items:baseline;color:var(--muted);font-size:15.5px;line-height:1.5}
+.card-detail li::before{content:"";width:8px;height:8px;background:var(--accent);flex:none;transform:translateY(-1px)}
+
+/* process */
+.process{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,44px)}
+.step{border-top:1.5px solid var(--ink);padding-top:26px;position:relative}
+.step::before{content:"";position:absolute;top:-1.5px;left:0;width:44px;height:5px;background:var(--accent)}
+.step .n{font-family:"Silkscreen",monospace;font-size:clamp(34px,3.6vw,52px);color:var(--ink)}
+.step h3{font-size:clamp(23px,2.2vw,30px);margin-top:16px}
+.step p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:16px}
+
+/* stack */
+.stack-panel{background:var(--black);color:var(--white);padding:clamp(80px,12vh,136px) var(--pad)}
+.stack-panel .label{color:#c9c9c9}
+.stack-panel h2{font-size:clamp(44px,7.6vw,108px);line-height:1;margin-top:22px}
+.stack-panel .lede{margin-top:24px;color:#b9b9be;font-size:clamp(17px,1.7vw,21px);line-height:1.55;max-width:620px}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(44px,7vh,72px)}
+.tile{
+  border:1.5px solid #2e2e35;border-radius:18px;padding:26px 24px;min-height:132px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:26px;
+  transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);
+}
+.tile:hover{background:var(--white);color:var(--black);border-color:var(--white);transform:translateY(-4px)}
+.tile.big{grid-column:span 2;background:var(--accent);border-color:var(--accent);color:#fff}
+.tile.big:hover{background:#fff;color:var(--black)}
+.tile .t-name{font-size:clamp(24px,2.6vw,38px);font-weight:620;letter-spacing:-.02em;line-height:1}
+.tile .t-role{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.72}
+
+/* contact / CTA */
+.contact{background:var(--black);color:var(--white);padding:clamp(96px,15vh,170px) var(--pad) clamp(84px,12vh,130px);position:relative;overflow:hidden}
+.contact .pixel-cluster{opacity:.9}
+.contact-inner{position:relative;z-index:2;max-width:1500px;margin:0 auto}
+.contact .label{color:#c9c9c9;justify-content:center;display:flex}
+.contact h2{
+  text-align:center;font-size:clamp(52px,9.6vw,148px);line-height:.98;margin-top:26px;
+}
+.contact h2 .on{color:var(--accent)}
+.contact .sub{text-align:center;margin:28px auto 0;max-width:600px;color:#c6c6cb;font-size:clamp(17px,1.7vw,21px);line-height:1.55}
+.brief{
+  margin:clamp(48px,8vh,76px) auto 0;max-width:820px;background:#101013;border:1.5px solid #2b2b32;
+  border-radius:26px;padding:clamp(26px,4vw,44px);text-align:left;
+}
+.brief h3{font-size:clamp(23px,2.6vw,32px)}
+.brief .hint{margin-top:10px;color:#a9a9ae;line-height:1.55;font-size:15.5px}
+.chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip-btn{
+  background:transparent;color:#e9e9e4;border:1.5px solid #3c3c44;border-radius:999px;
+  padding:12px 20px;font-size:15px;font-weight:550;transition:background .2s,color .2s,border-color .2s;
+}
+.chip-btn:hover{border-color:#fff}
+.chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.brief label{display:block;margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a9a9ae}
+.brief textarea{
+  width:100%;margin-top:12px;background:#0a0a0c;border:1.5px solid #33333b;border-radius:16px;
+  color:#fff;font:inherit;font-size:16.5px;line-height:1.55;padding:18px;min-height:128px;resize:vertical;
+}
+.brief textarea::placeholder{color:#6d6d74}
+.brief textarea:focus{outline:none;border-color:var(--accent)}
+.brief-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px}
+.copy-btn{
+  background:var(--white);color:var(--black);border:0;border-radius:999px;
+  padding:16px 30px;font-weight:650;font-size:16px;display:inline-flex;gap:10px;align-items:center;
+  transition:background .2s,color .2s;
+}
+.copy-btn:hover{background:var(--accent);color:#fff}
+.copy-status{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.08em;color:#7ee787;min-height:20px}
+.domain-line{text-align:center;margin-top:clamp(44px,7vh,68px)}
+.domain-line a{
+  font-size:clamp(26px,4.6vw,56px);font-weight:620;letter-spacing:-.02em;text-decoration:none;
+  border-bottom:3px solid var(--accent);padding-bottom:4px;display:inline-block;
+}
+.domain-line a:hover{color:var(--accent)}
+
+/* footer */
+footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;padding:clamp(56px,9vh,90px) var(--pad) 40px;overflow:hidden}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(32px,6vw,90px);max-width:1500px;margin:0 auto}
+.footer-top h4{margin:0 0 18px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#8f8f96;font-weight:500}
+.footer-top ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.footer-top ul a{text-decoration:none;font-size:17px;display:inline-block;padding:7px 0}
+.footer-top ul a:hover{color:var(--accent)}
+.footer-tag{font-size:clamp(20px,2.2vw,28px);line-height:1.4;font-weight:500;max-width:380px}
+.footer-tag .dot{color:var(--accent)}
+.footer-brand{
+  max-width:1500px;margin:clamp(48px,8vh,80px) auto 0;font-weight:800;letter-spacing:.02em;
+  font-size:clamp(64px,14.6vw,224px);line-height:.95;white-space:nowrap;color:transparent;
+  -webkit-text-stroke:2px #3d3d45;user-select:none;
+}
+.footer-brand .fill{color:var(--white);-webkit-text-stroke:0}
+.footer-bottom{
+  max-width:1500px;margin:34px auto 0;padding-top:24px;border-top:1px solid #26262c;
+  display:flex;flex-wrap:wrap;gap:12px 36px;justify-content:space-between;align-items:center;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#8f8f96;
+}
+.footer-bottom a{color:#e9e9e4;text-decoration:none;padding:8px 0}
+.footer-bottom a:hover{color:var(--accent)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr}
+  .terminal-wrap{max-width:520px}
+  .monogram-row{justify-content:flex-start}
+  .steps{grid-template-columns:1fr 1fr}
+  .mosaic{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .hero{padding-top:112px}
+  .hero-meta .scroll-hint{display:none}
+  .manifesto-grid{grid-template-columns:1fr}
+  .manifesto .rule{width:100%}
+  .manifesto .col-b{margin-top:44px}
+  .cards{grid-template-columns:1fr}
+  .card:nth-child(even){margin-top:0}
+  .service-btn{grid-template-columns:44px 1fr auto;gap:14px}
+  .service-btn .plus{width:46px;height:46px}
+  .service-inner{grid-template-columns:1fr;padding-left:58px}
+  .steps{grid-template-columns:1fr}
+  .tile{min-height:112px;padding:20px}
+  .tile.big{grid-column:span 2}
+  .fact .chip{padding:15px 26px}
+  .footer-top{grid-template-columns:1fr}
+  .menu{padding-top:96px}
+  .brand .word{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+  .marquee-track{animation:none;transform:none}
+  .reveal{opacity:1;transform:none}
+  .cursor{animation:none}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}.menu{visibility:visible;clip-path:none;position:static}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <a class="brand" href="#top" aria-label="BYTE ON — back to top">
+    <svg width="52" height="34" viewBox="0 0 104 64" aria-hidden="true" focusable="false">
+      <rect x="14" y="0" width="13" height="10" fill="#fff"/>
+      <rect x="0" y="14" width="15" height="50" fill="#fff"/>
+      <rect x="15" y="14" width="17" height="12" fill="#fff"/>
+      <rect x="32" y="14" width="12" height="12" fill="#8b8b8b"/>
+      <rect x="32" y="26" width="12" height="7" fill="#e8e8e8"/>
+          <rect x="15" y="33" width="14" height="11" fill="#c9c9c9"/>
+      <rect x="29" y="33" width="13" height="11" fill="#5c5c60"/>
+      <rect x="32" y="44" width="12" height="8" fill="#e8e8e8"/>
+          <rect x="15" y="52" width="17" height="12" fill="#fff"/>
+      <rect x="32" y="52" width="12" height="12" fill="#a8a8a8"/>
+      <rect x="70" y="0" width="13" height="10" fill="#fff"/>
+      <rect x="56" y="14" width="15" height="50" fill="#fff"/>
+      <rect x="71" y="14" width="14" height="12" fill="#c9c9c9"/>
+      <rect x="85" y="14" width="12" height="12" fill="#8b8b8b"/>
+      <rect x="89" y="14" width="15" height="50" fill="#fff"/>
+      <rect x="71" y="52" width="14" height="12" fill="#c9c9c9"/>
+      <rect x="85" y="52" width="12" height="12" fill="#8b8b8b"/>
+    </svg>
+    <span class="word">BYTE&nbsp;ON</span>
+  </a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuOverlay">
+    <span id="menuBtnText">Menu</span>
+    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+  </button>
+</header>
+
+<div class="menu" id="menuOverlay" aria-hidden="true">
+  <nav aria-label="Main">
+    <a href="#top"><small>01</small>Home</a>
+    <a href="#services"><small>02</small>Services</a>
+    <a href="#build"><small>03</small>What we build</a>
+    <a href="#process"><small>04</small>How we work</a>
+    <a href="#stack"><small>05</small>Stack</a>
+    <a href="#contact"><small>06</small>Contact</a>
+  </nav>
+  <div class="menu-foot">
+    <span>Code. Innovate. Transform<span style="color:var(--accent)">.</span></span>
+    <a href="https://www.byteon.sa" target="_blank" rel="noopener">www.byteon.sa</a>
+  </div>
+</div>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <canvas id="pixelField" aria-hidden="true"></canvas>
+  <div class="pixel-cluster cluster-tl" data-cluster="tl" aria-hidden="true"></div>
+  <div class="pixel-cluster cluster-br" data-cluster="br" aria-hidden="true"></div>
+
+  <div class="hero-grid">
+    <div>
+      <p class="label">Programming company</p>
+      <h1>
+        <span class="line">Code.</span>
+        <span class="line outline-word">Innovate.</span>
+        <span class="line">Transform<span class="dot">.</span><span class="cursor" aria-hidden="true"></span></span>
+      </h1>
+      <p class="hero-sub"><strong>BYTE ON builds web software.</strong> Web applications, Laravel backends, e-commerce stores, dashboards and APIs — designed, built and kept running by one team.</p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#contact">Start a project <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#services">See services</a>
+      </div>
+    </div>
+
+    <div class="terminal-wrap">
+      <div class="monogram-row" aria-hidden="true">
+        <svg width="150" height="92" viewBox="0 0 104 64" focusable="false">
+          <rect x="14" y="0" width="13" height="10" fill="#fff"/>
+          <rect x="0" y="14" width="15" height="50" fill="#fff"/>
+          <rect x="15" y="14" width="17" height="12" fill="#fff"/>
+          <rect x="32" y="14" width="12" height="12" fill="#8b8b8b"/>
+          <rect x="32" y="26" width="12" height="7" fill="#e8e8e8"/>
+          <rect x="15" y="33" width="14" height="11" fill="#c9c9c9"/>
+          <rect x="29" y="33" width="13" height="11" fill="#5c5c60"/>
+          <rect x="32" y="44" width="12" height="8" fill="#e8e8e8"/>
+          <rect x="15" y="52" width="17" height="12" fill="#fff"/>
+          <rect x="32" y="52" width="12" height="12" fill="#a8a8a8"/>
+          <rect x="70" y="0" width="13" height="10" fill="#fff"/>
+          <rect x="56" y="14" width="15" height="50" fill="#fff"/>
+          <rect x="71" y="14" width="14" height="12" fill="#c9c9c9"/>
+          <rect x="85" y="14" width="12" height="12" fill="#8b8b8b"/>
+          <rect x="89" y="14" width="15" height="50" fill="#fff"/>
+          <rect x="71" y="52" width="14" height="12" fill="#c9c9c9"/>
+          <rect x="85" y="52" width="12" height="12" fill="#8b8b8b"/>
+        </svg>
+      </div>
+      <div class="terminal" aria-label="Example terminal: BYTE ON switching a project on">
+        <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>byteon — terminal</span></div>
+        <div class="terminal-body" id="terminalBody"><span class="prompt">$</span> byteon init your-idea
+<span class="com">// designing screens…</span>
+<span class="com">// building backend…</span>
+<span class="ok">✓</span> status: <span class="str">"ON"</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-meta">
+    <a href="https://www.byteon.sa" target="_blank" rel="noopener">www.byteon.sa</a>
+    <span class="scroll-hint">Scroll down ↓</span>
+  </div>
+</section>
+
+<!-- ================= MANIFESTO ================= -->
+<section class="chapter manifesto">
+  <div class="wrap">
+    <p class="label reveal">01 / Who we are</p>
+    <div class="manifesto-grid">
+      <div class="reveal">
+        <p class="big">BYTE ON builds web software for businesses that need <em>more than a website.</em></p>
+        <div class="rule" aria-hidden="true"></div>
+        <p class="small">A website tells people what you do. Software does the work — orders, bookings, reports, users, payments. We build the second kind.</p>
+      </div>
+      <div class="col-b reveal">
+        <p class="big">We design the screens people use. We build the system behind them. We keep it running after launch.</p>
+        <p class="small">Small project or large platform, the work is the same: a clear scope, clean code, and a product your team can actually use every day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<section class="panel marquee-panel" aria-label="Service areas">
+  <p class="label">02 / What we do</p>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" data-marquee>
+      <span class="word">Web applications</span><span class="sq"></span>
+      <span class="word hollow">Laravel backends</span><span class="sq"></span>
+      <span class="word">E-commerce</span><span class="sq"></span>
+      <span class="word hollow">Dashboards</span><span class="sq"></span>
+    </div>
+  </div>
+  <div class="marquee rev" aria-hidden="true">
+    <div class="marquee-track" data-marquee>
+      <span class="word hollow">APIs</span><span class="sq"></span>
+      <span class="word">Frontends</span><span class="sq"></span>
+      <span class="word hollow">Admin panels</span><span class="sq"></span>
+      <span class="word">Support</span><span class="sq"></span>
+    </div>
+  </div>
+  <p class="marquee-note reveal">One team for the full build — <em>interface, backend, database and launch.</em> No hand-offs, no gaps between design and code.</p>
+</section>
+
+<!-- ================= FACTS ================= -->
+<section class="panel facts" style="margin-top:clamp(10px,1.8vw,28px)">
+  <p class="label reveal">03 / In short</p>
+  <h2 class="reveal">Built around Laravel. Built for the web.</h2>
+  <div class="fact-row reveal">
+    <figure class="fact" style="margin:0">
+      <span class="chip">Full-stack</span>
+      <figcaption>front to back</figcaption>
+    </figure>
+    <figure class="fact" style="margin:0">
+      <span class="chip">Laravel</span>
+      <figcaption>our backend</figcaption>
+    </figure>
+    <figure class="fact" style="margin:0">
+      <span class="chip">.sa</span>
+      <figcaption>byteon.sa</figcaption>
+    </figure>
+    <figure class="fact" style="margin:0">
+      <span class="chip">ON<span class="dot">.</span></span>
+      <figcaption>after launch too</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="chapter services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="label">04 / Services</p>
+      <h2>Services <span class="bracket"><span class="br">[</span>that ship<span class="br">]</span></span></h2>
+      <p class="lede">Six things we do, done properly. Tap a service to see what is included.</p>
+    </div>
+
+    <div class="service-list" id="serviceList">
+      <div class="service reveal">
+        <button class="service-btn" aria-expanded="false">
+          <span class="num">01</span><span class="name">Web applications</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="service-body"><div><div class="service-inner"><span></span><div>
+          <p>Custom systems built around how your business actually works — users, roles, workflows, and the screens your team opens every morning.</p>
+          <div class="tags"><span>Custom platforms</span><span>User accounts</span><span>Roles &amp; permissions</span><span>Workflows</span></div>
+        </div></div></div></div>
+      </div>
+
+      <div class="service reveal">
+        <button class="service-btn" aria-expanded="false">
+          <span class="num">02</span><span class="name">Laravel backends &amp; APIs</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="service-body"><div><div class="service-inner"><span></span><div>
+          <p>The engine room. A Laravel backend with a clean database, secure authentication, and an API your website, app or partners can build on.</p>
+          <div class="tags"><span>Laravel</span><span>REST APIs</span><span>Authentication</span><span>Databases</span></div>
+        </div></div></div></div>
+      </div>
+
+      <div class="service reveal">
+        <button class="service-btn" aria-expanded="false">
+          <span class="num">03</span><span class="name">E-commerce</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="service-body"><div><div class="service-inner"><span></span><div>
+          <p>Online stores that are fast to browse and simple to run — catalogue, cart, checkout, orders, and the admin side to manage it all.</p>
+          <div class="tags"><span>Catalogue</span><span>Checkout</span><span>Orders</span><span>Payments</span></div>
+        </div></div></div></div>
+      </div>
+
+      <div class="service reveal">
+        <button class="service-btn" aria-expanded="false">
+          <span class="num">04</span><span class="name">Dashboards &amp; admin panels</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="service-body"><div><div class="service-inner"><span></span><div>
+          <p>Your data, readable at a glance. Reports, charts, tables and controls — built for the people who have to act on the numbers.</p>
+          <div class="tags"><span>Reports</span><span>Charts</span><span>Data tables</span><span>Controls</span></div>
+        </div></div></div></div>
+      </div>
+
+      <div class="service reveal">
+        <button class="service-btn" aria-expanded="false">
+          <span class="num">05</span><span class="name">Responsive frontends</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="service-body"><div><div class="service-inner"><span></span><div>
+          <p>Interfaces that work on the phone in your customer's hand and the monitor on your desk. Fast, clear, and easy to tap.</p>
+          <div class="tags"><span>Mobile-first</span><span>Fast loading</span><span>Clean UI</span><span>Accessible</span></div>
+        </div></div></div></div>
+      </div>
+
+      <div class="service reveal">
+        <button class="service-btn" aria-expanded="false">
+          <span class="num">06</span><span class="name">Support &amp; maintenance</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="service-body"><div><div class="service-inner"><span></span><div>
+          <p>Launch is the start, not the end. Updates, fixes, small features and a developer who already knows your system.</p>
+          <div class="tags"><span>Updates</span><span>Bug fixes</span><span>New features</span><span>Monitoring</span></div>
+        </div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT WE BUILD ================= -->
+<section class="panel build" id="build">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="label">05 / Capabilities</p>
+      <h2>What we <span class="bracket"><span class="br">[</span>build<span class="br">]</span></span></h2>
+      <p class="lede">Four kinds of product we build again and again. Yours will be shaped around your business — these are the starting points.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-visual" aria-hidden="true">
+          <div class="winbar"><i></i><i></i><i></i><span>platform.byteon.sa</span></div>
+          <div class="mock">
+            <div class="bar white w45"></div>
+            <div class="bar w85"></div>
+            <div class="mock-row">
+              <div class="mock-tile"><div class="bar accent w70"></div><div class="bar w85"></div><div class="bar w45"></div></div>
+              <div class="mock-tile"><div class="bar white w70"></div><div class="bar w85"></div><div class="bar w45"></div></div>
+              <div class="mock-tile"><div class="bar white w70"></div><div class="bar w85"></div><div class="bar w45"></div></div>
+            </div>
+            <div class="bar w30"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Capability — 01</p>
+          <h3>Business platforms</h3>
+          <p>One system for your operation: customers, staff, orders, bookings — whatever your business runs on.</p>
+          <div class="card-more">
+            <button class="card-toggle" aria-expanded="false"><span class="plus" aria-hidden="true">+</span> What's included</button>
+            <div class="card-detail"><div><ul>
+              <li>User accounts with roles and permissions</li>
+              <li>Workflows that match your real process</li>
+              <li>Search, filters and exports for your data</li>
+            </ul></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-visual" aria-hidden="true">
+          <div class="winbar"><i></i><i></i><i></i><span>store.byteon.sa</span></div>
+          <div class="mock">
+            <div class="mock-row">
+              <div class="mock-tile"><div class="bar white" style="height:44px"></div><div class="bar w85"></div><div class="price">SAR —</div></div>
+              <div class="mock-tile"><div class="bar" style="height:44px;background:#4a4a53"></div><div class="bar w85"></div><div class="price">SAR —</div></div>
+              <div class="mock-tile"><div class="bar accent" style="height:44px"></div><div class="bar w85"></div><div class="price">SAR —</div></div>
+            </div>
+            <div class="bar w45"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Capability — 02</p>
+          <h3>Online stores</h3>
+          <p>A store your customers can buy from in minutes, and you can run without calling a developer.</p>
+          <div class="card-more">
+            <button class="card-toggle" aria-expanded="false"><span class="plus" aria-hidden="true">+</span> What's included</button>
+            <div class="card-detail"><div><ul>
+              <li>Product catalogue, cart and checkout</li>
+              <li>Order management and status tracking</li>
+              <li>An admin panel you control yourself</li>
+            </ul></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-visual" aria-hidden="true">
+          <div class="winbar"><i></i><i></i><i></i><span>admin.byteon.sa</span></div>
+          <div class="mock">
+            <div class="mock-row">
+              <div class="bar white w30"></div><div class="bar w30"></div><div class="bar accent" style="width:18%"></div>
+            </div>
+            <div class="mock-chart">
+              <i style="height:38%"></i><i style="height:56%"></i><i class="light" style="height:46%"></i>
+              <i style="height:72%"></i><i class="hot" style="height:100%"></i><i style="height:64%"></i><i class="light" style="height:82%"></i>
+            </div>
+            <div class="bar w70"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Capability — 03</p>
+          <h3>Admin dashboards</h3>
+          <p>Numbers you can read in ten seconds, and the controls to act on them in the same screen.</p>
+          <div class="card-more">
+            <button class="card-toggle" aria-expanded="false"><span class="plus" aria-hidden="true">+</span> What's included</button>
+            <div class="card-detail"><div><ul>
+              <li>Reports and charts from your live data</li>
+              <li>Tables with search, filters and export</li>
+              <li>Settings and controls for your team</li>
+            </ul></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-visual" aria-hidden="true">
+          <div class="winbar"><i></i><i></i><i></i><span>api.byteon.sa</span></div>
+          <div class="mock">
+            <div class="mock-code">
+              <span class="k">GET</span> /api/products <span class="s">200 OK</span><br>
+              <span class="k">POST</span> /api/orders <span class="s">201 Created</span><br>
+              <span class="c">// your app, connected</span>
+            </div>
+            <div class="bar w45"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-tag">Capability — 04</p>
+          <h3>API-connected products</h3>
+          <p>A solid backend that your website, mobile app or partners can plug into — now and later.</p>
+          <div class="card-more">
+            <button class="card-toggle" aria-expanded="false"><span class="plus" aria-hidden="true">+</span> What's included</button>
+            <div class="card-detail"><div><ul>
+              <li>Clean, documented REST API endpoints</li>
+              <li>Secure authentication for users and apps</li>
+              <li>Integrations with the services you already use</li>
+            </ul></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="chapter process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="label">06 / Process</p>
+      <h2>How we <span class="bracket"><span class="br">[</span>work<span class="br">]</span></span></h2>
+      <p class="lede">Four steps. You always know what is happening, what it costs, and what comes next.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="n">01</div>
+        <h3>Understand</h3>
+        <p>We talk through your idea, your users and your budget. You get a clear scope before any code is written.</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">02</div>
+        <h3>Design</h3>
+        <p>We design the screens first, so you can see and approve the product before we build it.</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">03</div>
+        <h3>Build</h3>
+        <p>We build in short cycles and show you working software as it grows — not a surprise at the end.</p>
+      </div>
+      <div class="step reveal">
+        <div class="n">04</div>
+        <h3>Launch &amp; support</h3>
+        <p>We launch, watch it run, fix what needs fixing, and keep improving it with you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STACK ================= -->
+<section class="panel stack-panel" id="stack">
+  <p class="label reveal">07 / Technology</p>
+  <h2 class="reveal">Our <span class="bracket"><span class="br">[</span>stack<span class="br">]</span></span></h2>
+  <p class="lede reveal">Proven tools, chosen for the job. Laravel at the centre, everything else in its place.</p>
+  <div class="mosaic reveal">
+    <div class="tile big"><span class="t-name">Laravel</span><span class="t-role">Backend framework</span></div>
+    <div class="tile"><span class="t-name">PHP</span><span class="t-role">Language</span></div>
+    <div class="tile"><span class="t-name">MySQL</span><span class="t-role">Database</span></div>
+    <div class="tile"><span class="t-name">JavaScript</span><span class="t-role">Interactivity</span></div>
+    <div class="tile"><span class="t-name">HTML &amp; CSS</span><span class="t-role">Interface</span></div>
+    <div class="tile"><span class="t-name">Blade</span><span class="t-role">Templates</span></div>
+    <div class="tile"><span class="t-name">REST APIs</span><span class="t-role">Connections</span></div>
+    <div class="tile"><span class="t-name">Git</span><span class="t-role">Version control</span></div>
+    <div class="tile"><span class="t-name">Responsive</span><span class="t-role">Every screen</span></div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact" style="margin-top:clamp(10px,1.8vw,28px)">
+  <div class="pixel-cluster cluster-tl" data-cluster="tl" aria-hidden="true"></div>
+  <div class="pixel-cluster cluster-br" data-cluster="br" aria-hidden="true"></div>
+  <div class="contact-inner">
+    <p class="label reveal">08 / Contact</p>
+    <h2 class="reveal">Have an idea?<br>Let's switch it <span class="on">ON.</span></h2>
+    <p class="sub reveal">Tell us what you want to build. Pick a project type, write a few lines, and copy your brief — then send it to us through our website.</p>
+
+    <div class="brief reveal">
+      <h3>Start your project brief</h3>
+      <p class="hint">What are we building?</p>
+      <div class="chip-row" id="chipRow" role="group" aria-label="Project type">
+        <button class="chip-btn" aria-pressed="true" data-type="Web application">Web application</button>
+        <button class="chip-btn" aria-pressed="false" data-type="E-commerce store">E-commerce store</button>
+        <button class="chip-btn" aria-pressed="false" data-type="Dashboard / admin panel">Dashboard</button>
+        <button class="chip-btn" aria-pressed="false" data-type="Backend / API">Backend / API</button>
+        <button class="chip-btn" aria-pressed="false" data-type="Something else">Something else</button>
+      </div>
+      <label for="briefText">Your idea, in a few lines</label>
+      <textarea id="briefText" placeholder="Example: We need a system for our team to manage orders and see daily reports…"></textarea>
+      <div class="brief-actions">
+        <button class="copy-btn" id="copyBtn">Copy project brief <span aria-hidden="true">⧉</span></button>
+        <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <p class="domain-line reveal">
+      <a href="https://www.byteon.sa" target="_blank" rel="noopener">www.byteon.sa</a>
+    </p>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-tag">Code. Innovate. Transform<span class="dot">.</span><br><span style="color:#8f8f96;font-size:.72em">BYTE ON is a programming company building web software with Laravel.</span></p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#build">What we build</a></li>
+        <li><a href="#process">How we work</a></li>
+        <li><a href="#stack">Stack</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#contact">Start a project</a></li>
+        <li><a href="https://www.byteon.sa" target="_blank" rel="noopener">www.byteon.sa</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-brand" aria-hidden="true"><span class="fill">BYTE</span> ON<span style="color:var(--accent);-webkit-text-stroke:0">.</span></div>
+  <div class="footer-bottom">
+    <span>© <span id="year">2026</span> BYTE ON</span>
+    <span>Code. Innovate. Transform.</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- menu ---------- */
+  var menuBtn = document.getElementById("menuBtn");
+  var menuBtnText = document.getElementById("menuBtnText");
+  var overlay = document.getElementById("menuOverlay");
+  function setMenu(open){
+    document.body.classList.toggle("menu-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtnText.textContent = open ? "Close" : "Menu";
+    overlay.setAttribute("aria-hidden", String(!open));
+    overlay.querySelectorAll("a").forEach(function(a){ a.tabIndex = open ? 0 : -1; });
+  }
+  setMenu(false);
+  menuBtn.addEventListener("click", function(){
+    setMenu(!document.body.classList.contains("menu-open"));
+  });
+  overlay.querySelectorAll("a[href^='#']").forEach(function(a){
+    a.addEventListener("click", function(){ setMenu(false); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && document.body.classList.contains("menu-open")){
+      setMenu(false); menuBtn.focus();
+    }
+  });
+
+  /* ---------- pixel clusters (brand corners) ---------- */
+  var shades = ["#2c2c31","#3d3d44","#55555d","#77777f","#1d1d21"];
+  function seeded(seed){ var s = seed; return function(){ s = (s * 16807) % 2147483647; return s / 2147483647; }; }
+  document.querySelectorAll("[data-cluster]").forEach(function(el, idx){
+    var rand = seeded(1234 + idx * 777);
+    var cell = 27, cols = 6, rows = 7;
+    var fromRight = el.getAttribute("data-cluster") === "br";
+    for(var y = 0; y < rows; y++){
+      for(var x = 0; x < cols; x++){
+        var density = 1 - ((x + y) / (cols + rows)) * 1.55;
+        if(rand() > density) continue;
+        var sq = document.createElement("i");
+        var size = cell * (rand() > .82 ? .62 : 1);
+        sq.style.width = size + "px";
+        sq.style.height = size + "px";
+        sq.style.background = shades[Math.floor(rand() * shades.length)];
+        sq.style.opacity = String(.18 + rand() * .42);
+        if(fromRight){ sq.style.right = (x * cell) + "px"; sq.style.bottom = (y * cell) + "px"; }
+        else { sq.style.left = (x * cell) + "px"; sq.style.top = (y * cell) + "px"; }
+        el.appendChild(sq);
+      }
+    }
+  });
+
+  /* ---------- hero pixel field ---------- */
+  var canvas = document.getElementById("pixelField");
+  var hero = document.querySelector(".hero");
+  if(canvas && hero){
+    var ctx = canvas.getContext("2d");
+    var W = 0, H = 0, cells = [], cellSize = 30;
+    var pointer = { x: -9999, y: -9999 };
+    var raf = null, running = false, t0 = performance.now();
+    function build(){
+      var rect = hero.getBoundingClientRect();
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = rect.width; H = rect.height;
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cells = [];
+      var rand = seeded(42);
+      for(var y = cellSize / 2; y < H; y += cellSize){
+        for(var x = cellSize / 2; x < W; x += cellSize){
+          cells.push({ x: x, y: y, phase: rand() * Math.PI * 2, base: rand(), accent: rand() > .985 });
+        }
+      }
+    }
+    function draw(now){
+      ctx.clearRect(0, 0, W, H);
+      var t = (now - t0) / 1000;
+      for(var i = 0; i < cells.length; i++){
+        var c = cells[i];
+        var dx = c.x - pointer.x, dy = c.y - pointer.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var near = Math.max(0, 1 - dist / 190);
+        var twinkle = reduced ? .25 : (Math.sin(t * .9 + c.phase) * .5 + .5);
+        var alpha = .028 + c.base * .05 * twinkle + near * near * .5;
+        if(alpha < .012) continue;
+        var size = 5 + near * 11 + twinkle * 1.6;
+        ctx.fillStyle = c.accent && near > .25
+          ? "rgba(255,58,23," + Math.min(1, alpha + .25) + ")"
+          : "rgba(235,235,230," + alpha + ")";
+        ctx.fillRect(c.x - size / 2, c.y - size / 2, size, size);
+      }
+    }
+    function loop(now){
+      if(!running) return;
+      draw(now);
+      raf = requestAnimationFrame(loop);
+    }
+    function start(){
+      if(running || reduced){ if(reduced) draw(performance.now()); return; }
+      running = true; raf = requestAnimationFrame(loop);
+    }
+    function stop(){
+      running = false;
+      if(raf) cancelAnimationFrame(raf);
+      raf = null;
+    }
+    build(); draw(performance.now());
+    hero.addEventListener("pointermove", function(e){
+      var rect = hero.getBoundingClientRect();
+      pointer.x = e.clientX - rect.left;
+      pointer.y = e.clientY - rect.top;
+    }, { passive: true });
+    hero.addEventListener("pointerleave", function(){ pointer.x = -9999; pointer.y = -9999; });
+    var resizeTimer = null;
+    window.addEventListener("resize", function(){
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function(){ build(); draw(performance.now()); }, 160);
+    });
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ en.isIntersecting ? start() : stop(); });
+      }, { threshold: .02 }).observe(hero);
+    } else { start(); }
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden) stop(); else start();
+    });
+  }
+
+  /* ---------- terminal typing ---------- */
+  var term = document.getElementById("terminalBody");
+  if(term && !reduced){
+    var lines = [
+      { html: '<span class="prompt">$</span> byteon init your-idea', plain: "$ byteon init your-idea" },
+      { html: '<span class="com">// designing screens…</span>', plain: "// designing screens…" },
+      { html: '<span class="com">// building backend…</span>', plain: "// building backend…" },
+      { html: '<span class="ok">✓</span> status: <span class="str">"ON"</span>', plain: '✓ status: "ON"' }
+    ];
+    var li = 0, ci = 0, rendered = [];
+    term.innerHTML = "";
+    function typeStep(){
+      if(li >= lines.length) return;
+      var line = lines[li];
+      ci++;
+      var current = line.plain.slice(0, ci);
+      term.innerHTML = rendered.concat([escapeHtml(current) + '<span class="cursor" style="width:.55em;height:1em"></span>']).join("\n");
+      if(ci >= line.plain.length){
+        rendered.push(line.html);
+        term.innerHTML = rendered.join("\n");
+        li++; ci = 0;
+        setTimeout(typeStep, li === 1 ? 420 : 520);
+      } else {
+        setTimeout(typeStep, 26 + Math.random() * 30);
+      }
+    }
+    function escapeHtml(s){
+      return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+    setTimeout(typeStep, 450);
+  }
+
+  /* ---------- marquee duplication (seamless loop) ---------- */
+  document.querySelectorAll("[data-marquee]").forEach(function(track){
+    track.innerHTML += track.innerHTML;
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if(reduced || !("IntersectionObserver" in window)){
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: .01, rootMargin: "0px 0px 35% 0px" });
+    revealEls.forEach(function(el){ io.observe(el); });
+    /* Safety net: content must never stay hidden behind the reveal. */
+    setTimeout(function(){
+      revealEls.forEach(function(el){ el.classList.add("in"); });
+    }, 3200);
+  }
+
+  /* ---------- services accordion ---------- */
+  document.querySelectorAll(".service-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var item = btn.closest(".service");
+      var willOpen = !item.classList.contains("open");
+      document.querySelectorAll(".service.open").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".service-btn").setAttribute("aria-expanded", "false");
+      });
+      item.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+
+  /* ---------- capability cards ---------- */
+  document.querySelectorAll(".card-toggle").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var card = btn.closest(".card");
+      var open = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+
+  /* ---------- project brief builder ---------- */
+  var selectedType = "Web application";
+  var chipRow = document.getElementById("chipRow");
+  chipRow.querySelectorAll(".chip-btn").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      chipRow.querySelectorAll(".chip-btn").forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", "true");
+      selectedType = chip.getAttribute("data-type");
+      document.getElementById("copyStatus").textContent = "";
+    });
+  });
+  var copyBtn = document.getElementById("copyBtn");
+  var copyStatus = document.getElementById("copyStatus");
+  copyBtn.addEventListener("click", function(){
+    var idea = document.getElementById("briefText").value.trim();
+    var text = "Hello BYTE ON,\n\nProject type: " + selectedType + "\n" +
+      (idea ? "Our idea: " + idea + "\n" : "") +
+      "\nSent from www.byteon.sa";
+    function done(ok){
+      copyStatus.textContent = ok ? "✓ Brief copied — paste it anywhere to send." : "Copy failed — select the text and copy manually.";
+      copyStatus.style.color = ok ? "#7ee787" : "#ffb59f";
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
