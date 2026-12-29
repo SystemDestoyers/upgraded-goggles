@@ -6,10 +6,27 @@
 <meta name="color-scheme" content="light">
 <meta name="description" content="BYTE ON is a programming company. We build web applications, Laravel backends, e-commerce stores, dashboards and APIs. Code. Innovate. Transform.">
 <link rel="icon" href="data:,">
+<link rel="canonical" href="https://www.byteon.sa/">
+<link rel="alternate" hreflang="en" href="https://www.byteon.sa/?lang=en">
+<link rel="alternate" hreflang="ar" href="https://www.byteon.sa/?lang=ar">
+<link rel="alternate" hreflang="x-default" href="https://www.byteon.sa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BYTE ON">
+<meta property="og:title" content="BYTE ON — Code. Innovate. Transform.">
+<meta property="og:description" content="BYTE ON is a programming company. We build web applications, Laravel backends, e-commerce stores, dashboards and APIs — in Arabic and English.">
+<meta property="og:url" content="https://www.byteon.sa/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BYTE ON — Code. Innovate. Transform.">
+<meta name="twitter:description" content="Web applications, Laravel backends, e-commerce stores, dashboards and APIs — in Arabic and English.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"BYTE ON","url":"https://www.byteon.sa/","slogan":"Code. Innovate. Transform.","description":"Programming company building web applications, Laravel backends, e-commerce stores, dashboards and APIs in Arabic and English.","knowsLanguage":["en","ar"]}
+</script>
 <title>BYTE ON — Code. Innovate. Transform.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --black:#060607;
@@ -111,6 +128,8 @@ body.menu-open .menu nav a:nth-child(3){transition-delay:.22s}
 body.menu-open .menu nav a:nth-child(4){transition-delay:.28s}
 body.menu-open .menu nav a:nth-child(5){transition-delay:.34s}
 body.menu-open .menu nav a:nth-child(6){transition-delay:.40s}
+body.menu-open .menu nav a:nth-child(7){transition-delay:.46s}
+body.menu-open .menu nav a:nth-child(8){transition-delay:.52s}
 .menu-foot{
   margin-top:clamp(34px,6vh,64px);padding-top:22px;border-top:1px solid #2b2b30;
   display:flex;flex-wrap:wrap;gap:14px 44px;justify-content:space-between;align-items:center;
@@ -437,6 +456,244 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
 .footer-bottom a{color:#e9e9e4;text-decoration:none;padding:8px 0}
 .footer-bottom a:hover{color:var(--accent)}
 
+
+/* ---------- advanced: header actions / language ---------- */
+.header-actions{display:flex;align-items:center;gap:clamp(10px,2vw,22px)}
+.lang-switch{display:flex;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;padding:3px}
+.lang-switch button{
+  background:none;border:0;color:#fff;border-radius:999px;padding:6px 13px;min-height:36px;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.08em;line-height:1;
+}
+.lang-switch button[data-lang="ar"]{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:14.5px;letter-spacing:0}
+.lang-switch button[aria-pressed="true"]{background:#fff;color:#000;font-weight:600}
+.palette-btn{
+  background:none;border:1.5px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;
+  padding:8px 14px;min-height:42px;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.06em;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.palette-btn:hover{border-color:#fff}
+
+/* ---------- preloader / progress / cursor / back-to-top ---------- */
+.preloader{
+  position:fixed;inset:0;z-index:300;background:var(--black);color:var(--white);
+  display:grid;place-items:center;transition:opacity .45s var(--ease),visibility .45s;
+}
+.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+.preloader-inner{display:grid;justify-items:center;gap:22px}
+.preloader-grid{display:grid;grid-template-columns:repeat(4,18px);gap:5px}
+.preloader-grid i{width:18px;height:18px;background:#2c2c31;animation:pixel-pulse .72s var(--ease) infinite alternate}
+.preloader-grid i.hot{background:var(--accent)}
+.preloader-grid i:nth-child(2){animation-delay:.08s}.preloader-grid i:nth-child(3){animation-delay:.16s}
+.preloader-grid i:nth-child(4){animation-delay:.24s}.preloader-grid i:nth-child(5){animation-delay:.12s}
+.preloader-grid i:nth-child(6){animation-delay:.2s}.preloader-grid i:nth-child(7){animation-delay:.28s}
+.preloader-grid i:nth-child(8){animation-delay:.36s}.preloader-grid i:nth-child(9){animation-delay:.16s}
+.preloader-grid i:nth-child(10){animation-delay:.24s}.preloader-grid i:nth-child(11){animation-delay:.32s}
+.preloader-grid i:nth-child(12){animation-delay:.4s}.preloader-grid i:nth-child(13){animation-delay:.2s}
+.preloader-grid i:nth-child(14){animation-delay:.28s}.preloader-grid i:nth-child(15){animation-delay:.36s}
+.preloader-grid i:nth-child(16){animation-delay:.44s}
+@keyframes pixel-pulse{from{opacity:.18;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
+.preloader-word{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.42em;text-transform:uppercase}
+.scroll-progress{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:160;background:var(--accent);
+  transform:scaleX(0);transform-origin:left;pointer-events:none;
+}
+html[dir="rtl"] .scroll-progress{transform-origin:right}
+.cursor-ring,.cursor-dot{position:fixed;top:0;left:0;z-index:260;pointer-events:none;border-radius:50%;display:none}
+.cursor-ring{width:34px;height:34px;border:1.5px solid var(--accent);transition:width .22s,height .22s,background .22s,opacity .3s;opacity:0}
+.cursor-ring.grow{width:56px;height:56px;background:rgba(255,58,23,.12)}
+.cursor-dot{width:6px;height:6px;background:var(--accent);opacity:0}
+@media (hover:hover) and (pointer:fine){.cursor-ring,.cursor-dot{display:block}}
+.back-top{
+  position:fixed;z-index:115;inset-inline-end:22px;
+  bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:54px;height:54px;border-radius:50%;border:1.5px solid #3c3c44;
+  background:var(--black);color:#fff;font-size:20px;display:grid;place-items:center;
+  display:none;transition:background .2s;
+}
+.back-top.show{display:grid;animation:back-top-in .35s var(--ease)}
+@keyframes back-top-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.back-top:hover{background:var(--accent);border-color:var(--accent)}
+
+/* ---------- command palette ---------- */
+.palette{position:fixed;inset:0;z-index:240;background:rgba(4,4,6,.66);backdrop-filter:blur(8px);padding:10vh 18px 18px}
+.palette[hidden]{display:none}
+.palette-panel{
+  max-width:640px;margin:0 auto;background:#101013;color:var(--white);
+  border:1.5px solid #33333b;border-radius:22px;overflow:hidden;box-shadow:0 40px 100px rgba(0,0,0,.6);
+}
+.palette input{
+  width:100%;background:transparent;border:0;border-bottom:1.5px solid #2b2b32;color:#fff;
+  font:inherit;font-size:18px;padding:20px 22px;outline:none;
+}
+.palette input::placeholder{color:#7d7d84}
+.palette-list{max-height:52vh;overflow:auto;padding:8px}
+.palette-item{
+  width:100%;background:none;border:0;color:#e9e9e4;text-align:start;border-radius:13px;
+  padding:14px 16px;font-size:16.5px;display:flex;align-items:center;gap:16px;min-height:52px;
+}
+.palette-item small{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);letter-spacing:.14em;flex:none}
+.palette-item.active{background:#222228;color:#fff}
+.palette-empty{padding:22px;color:#a9a9ae;font-size:15.5px}
+.palette-hint{
+  padding:13px 20px;border-top:1px solid #2b2b32;color:#8f8f96;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;
+  display:flex;flex-wrap:wrap;gap:8px 22px;
+}
+
+/* ---------- stats / filters ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,4vw,54px);
+  margin-top:clamp(10px,2vh,22px);padding-top:clamp(30px,5vh,46px);border-top:1.5px solid rgba(255,255,255,.4);
+}
+.stat .stat-num{font-family:"Silkscreen",monospace;font-size:clamp(38px,4.6vw,64px);line-height:1}
+.stat .stat-label{margin-top:10px;font-size:15px;line-height:1.45;color:#ffe3db;max-width:190px}
+.filter-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:clamp(28px,5vh,44px)}
+.filter-btn{
+  background:transparent;border:1.5px solid #b9b9b2;color:var(--ink);border-radius:999px;
+  padding:11px 20px;font-size:15px;font-weight:550;transition:background .2s,color .2s,border-color .2s;
+}
+.filter-btn:hover{border-color:var(--ink)}
+.filter-btn[aria-pressed="true"]{background:var(--black);border-color:var(--black);color:#fff}
+.filter-status{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.1em;color:#55555a;margin-inline-start:auto}
+.card.filtered-out{display:none}
+.cards{perspective:1200px}
+
+/* ---------- selected work ---------- */
+.work{background:var(--black);color:var(--white);padding:clamp(84px,13vh,150px) var(--pad)}
+.work .label{color:#c9c9c9}
+.work .section-head .lede{color:#b9b9be}
+.work-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:clamp(28px,5vh,44px)}
+.work-search{
+  flex:1 1 280px;max-width:520px;display:flex;align-items:center;gap:12px;
+  border:1.5px solid #33333b;border-radius:999px;padding:4px 8px 4px 20px;background:#0d0d10;
+}
+html[dir="rtl"] .work-search{padding:4px 20px 4px 8px}
+.work-search:focus-within{border-color:var(--accent)}
+.work-search input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:16px;padding:12px 0;outline:none;min-width:0}
+.work-search input::placeholder{color:#7d7d84}
+.work-count{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.12em;color:#a9a9ae}
+.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.work-card{
+  background:#101013;border:1.5px solid #2b2b32;border-radius:20px;padding:24px;
+  display:flex;flex-direction:column;gap:14px;min-height:218px;
+  transition:transform .3s var(--ease),border-color .25s,background .25s;
+}
+.work-card:hover{transform:translateY(-5px);border-color:var(--accent);background:#141418}
+.work-card.hidden-card{display:none}
+.work-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.work-initial{
+  width:46px;height:46px;flex:none;display:grid;place-items:center;background:#232329;color:#fff;
+  font-family:"Silkscreen",monospace;font-size:19px;
+}
+.work-card:nth-child(4n+1) .work-initial{background:var(--accent)}
+.work-card:nth-child(4n+3) .work-initial{background:#e9e9e4;color:#000}
+.work-index{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;color:#7d7d84}
+.work-name{font-size:clamp(22px,2.2vw,29px);font-weight:620;letter-spacing:-.02em;line-height:1.12;direction:ltr;unicode-bidi:isolate;text-align:start}
+.work-desc{color:#a9a9ae;font-size:15px;line-height:1.55;flex:1}
+.work-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.work-domain{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#8f8f96;direction:ltr;unicode-bidi:isolate}
+.work-visit{
+  color:#fff;text-decoration:none;font-weight:650;font-size:15px;display:inline-flex;gap:9px;align-items:center;
+  padding:9px 0;border-bottom:2px solid var(--accent);
+}
+.work-visit .arr{transition:transform .25s var(--ease)}
+.work-visit:hover{color:var(--accent)}
+.work-visit:hover .arr{transform:translate(3px,-3px)}
+html[dir="rtl"] .work-visit .arr{transform:scaleX(-1)}
+html[dir="rtl"] .work-visit:hover .arr{transform:scaleX(-1) translate(3px,-3px)}
+.work-empty{padding:38px 0;color:#a9a9ae;font-size:17px}
+.work-empty[hidden]{display:none}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--paper)}
+.faq-list{border-top:1.5px solid var(--ink)}
+.faq-item{border-bottom:1.5px solid var(--ink)}
+.faq-btn{
+  width:100%;background:none;border:0;color:inherit;text-align:start;
+  display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:clamp(12px,3vw,36px);
+  padding:clamp(20px,3.4vh,30px) 4px;
+}
+.faq-btn .num{font-family:"Silkscreen",monospace;font-size:14px;color:var(--accent)}
+.faq-btn .q{font-size:clamp(20px,2.7vw,32px);font-weight:560;letter-spacing:-.02em;line-height:1.2}
+.faq-btn .plus{
+  width:46px;height:46px;flex:none;border:1.5px solid var(--ink);border-radius:50%;
+  display:grid;place-items:center;font-size:23px;line-height:1;
+  transition:transform .4s var(--ease),background .2s,color .2s;
+}
+.faq-item.open .plus{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#fff}
+.faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.faq-item.open .faq-body{grid-template-rows:1fr}
+.faq-body>div{overflow:hidden}
+.faq-body p{max-width:720px;color:var(--muted);font-size:16.5px;line-height:1.65;padding:0 4px 28px 104px}
+html[dir="rtl"] .faq-body p{padding:0 104px 28px 4px}
+
+/* ---------- brief builder v2 ---------- */
+.brief-steps{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8f8f96}
+.brief-steps b{color:var(--accent);font-weight:600}
+.brief-progress{height:6px;background:#26262c;border-radius:99px;margin-top:16px;overflow:hidden}
+.brief-progress i{display:block;height:100%;width:25%;background:var(--accent);border-radius:99px;transition:width .5s var(--ease)}
+.brief-progress-label{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;color:#a9a9ae}
+.chip-btn.multi[aria-pressed="true"]{background:#fff;border-color:#fff;color:#000}
+.brief .sub-label{margin-top:26px}
+
+/* ---------- RTL / Arabic ---------- */
+html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Archivo",system-ui,sans-serif}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,
+html[dir="rtl"] .service-btn .name,html[dir="rtl"] .faq-btn .q,
+html[dir="rtl"] .manifesto p.big,html[dir="rtl"] .marquee-note,
+html[dir="rtl"] .tile .t-name,html[dir="rtl"] .work-name,
+html[dir="rtl"] .fact .chip,html[dir="rtl"] .domain-line a{letter-spacing:0}
+html[dir="rtl"] .label,html[dir="rtl"] .menu-foot,html[dir="rtl"] .hero-meta,
+html[dir="rtl"] .card-tag,html[dir="rtl"] .tile .t-role,html[dir="rtl"] .brief label,
+html[dir="rtl"] .footer-top h4,html[dir="rtl"] .footer-bottom,html[dir="rtl"] .fact figcaption,
+html[dir="rtl"] .brief-steps,html[dir="rtl"] .tags span{letter-spacing:0;text-transform:none}
+html[dir="rtl"] .hero h1{line-height:1.14}
+html[dir="rtl"] .hero h1 .outline-word{-webkit-text-stroke-width:1.5px}
+html[dir="rtl"] .menu-btn{letter-spacing:0;text-transform:none;padding:10px 14px 10px 2px}
+html[dir="rtl"] .skip{left:auto;right:16px}
+html[dir="rtl"] .cursor{margin-left:0;margin-right:.14em}
+html[dir="rtl"] .btn .arr{transform:scaleX(-1)}
+html[dir="rtl"] .btn:hover .arr{transform:scaleX(-1) translateX(4px)}
+html[dir="rtl"] .manifesto .col-b{border-left:0;padding-left:0;border-right:1.5px solid var(--ink);padding-right:clamp(24px,3.4vw,52px)}
+html[dir="rtl"] .service-btn{text-align:start}
+html[dir="rtl"] .service-btn:hover .name{transform:translateX(-10px)}
+html[dir="rtl"] .step::before{left:auto;right:0}
+html[dir="rtl"] .fact figcaption{transform:rotate(-38deg);transform-origin:right top;margin:16px 14px 0 0}
+html[dir="rtl"] .brief{text-align:start}
+html[dir="rtl"] .terminal,html[dir="rtl"] .mock-code,html[dir="rtl"] .footer-brand,
+html[dir="rtl"] .domain-line a{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .terminal-bar span,html[dir="rtl"] .card-visual .winbar span{margin-left:0;margin-right:10px}
+.marquee{direction:ltr}
+html[dir="rtl"] .marquee-track .word{letter-spacing:0;text-transform:none}
+html[dir="rtl"] .label,html[dir="rtl"] .menu-btn,html[dir="rtl"] .menu-foot,
+html[dir="rtl"] .hero-meta,html[dir="rtl"] .card-tag,html[dir="rtl"] .brief label,
+html[dir="rtl"] .footer-top h4,html[dir="rtl"] .footer-bottom,html[dir="rtl"] .brief-steps,
+html[dir="rtl"] .tags span,html[dir="rtl"] .filter-status,html[dir="rtl"] .work-count,
+html[dir="rtl"] .brief-progress-label,html[dir="rtl"] .palette-hint,html[dir="rtl"] .fact figcaption,
+html[dir="rtl"] .tile .t-role{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+html[dir="rtl"] .hero-sub,html[dir="rtl"] .section-head .lede,html[dir="rtl"] .step p,
+html[dir="rtl"] .service-inner p,html[dir="rtl"] .card-body>p{line-height:1.75}
+
+@media (max-width:1020px){
+  .work-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .work-grid{grid-template-columns:1fr}
+  .palette-btn{display:none}
+  .lang-switch button{padding:6px 10px}
+  .faq-btn{grid-template-columns:40px 1fr auto;gap:12px}
+  .faq-body p{padding-left:56px}
+  html[dir="rtl"] .faq-body p{padding-right:56px;padding-left:4px}
+  html[dir="rtl"] .service-inner{padding-left:4px;padding-right:58px}
+  .filter-status{margin-inline-start:0;width:100%}
+  .header-actions{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .preloader{display:none}
+  .cursor-ring,.cursor-dot{display:none !important}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:1020px){
   .hero-grid{grid-template-columns:1fr}
@@ -473,10 +730,28 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
   .cursor{animation:none}
 }
 </style>
-<noscript><style>.reveal{opacity:1;transform:none}.menu{visibility:visible;clip-path:none;position:static}</style></noscript>
+<noscript><style>.reveal{opacity:1;transform:none}.menu{visibility:visible;clip-path:none;position:static}.preloader{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-grid"><i></i><i></i><i class="hot"></i><i></i><i></i><i class="hot"></i><i></i><i></i><i></i><i></i><i></i><i class="hot"></i><i class="hot"></i><i></i><i></i><i></i></div>
+    <span class="preloader-word">BYTE ON</span>
+  </div>
+</div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette-panel" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <input id="paletteInput" type="text" placeholder="Search sections and actions…" aria-label="Search sections and actions" autocomplete="off">
+    <div class="palette-list" id="paletteList" role="listbox" aria-label="Quick navigation"></div>
+    <div class="palette-hint"><span>↑ ↓ Navigate</span><span>Enter Open</span><span>Esc Close</span></div>
+  </div>
+</div>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
 
 <header>
   <a class="brand" href="#top" aria-label="BYTE ON — back to top">
@@ -501,10 +776,17 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
     </svg>
     <span class="word">BYTE&nbsp;ON</span>
   </a>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuOverlay">
-    <span id="menuBtnText">Menu</span>
-    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
-  </button>
+  <div class="header-actions">
+    <button class="palette-btn" id="paletteBtn" aria-label="Quick navigation (Control K)"><span aria-hidden="true">⌘K</span> Search</button>
+    <div class="lang-switch" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ar" aria-pressed="false" lang="ar">عربي</button>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuOverlay">
+      <span id="menuBtnText">Menu</span>
+      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </div>
 </header>
 
 <div class="menu" id="menuOverlay" aria-hidden="true">
@@ -512,9 +794,11 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
     <a href="#top"><small>01</small>Home</a>
     <a href="#services"><small>02</small>Services</a>
     <a href="#build"><small>03</small>What we build</a>
-    <a href="#process"><small>04</small>How we work</a>
-    <a href="#stack"><small>05</small>Stack</a>
-    <a href="#contact"><small>06</small>Contact</a>
+    <a href="#work"><small>04</small>Selected work</a>
+    <a href="#process"><small>05</small>How we work</a>
+    <a href="#stack"><small>06</small>Stack</a>
+    <a href="#faq"><small>07</small>FAQ</a>
+    <a href="#contact"><small>08</small>Contact</a>
   </nav>
   <div class="menu-foot">
     <span>Code. Innovate. Transform<span style="color:var(--accent)">.</span></span>
@@ -539,12 +823,12 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
       </h1>
       <p class="hero-sub"><strong>BYTE ON builds web software.</strong> Web applications, Laravel backends, e-commerce stores, dashboards and APIs — designed, built and kept running by one team.</p>
       <div class="hero-cta">
-        <a class="btn btn-solid" href="#contact">Start a project <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#services">See services</a>
+        <a class="btn btn-solid magnetic" href="#contact">Start a project <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost magnetic" href="#services">See services</a>
       </div>
     </div>
 
-    <div class="terminal-wrap">
+    <div class="terminal-wrap" data-parallax="0.05">
       <div class="monogram-row" aria-hidden="true">
         <svg width="150" height="92" viewBox="0 0 104 64" focusable="false">
           <rect x="14" y="0" width="13" height="10" fill="#fff"/>
@@ -644,6 +928,12 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
       <figcaption>after launch too</figcaption>
     </figure>
   </div>
+  <div class="stats reveal">
+    <div class="stat"><div class="stat-num" data-count="12">12</div><p class="stat-label">Live websites in our selected work</p></div>
+    <div class="stat"><div class="stat-num" data-count="6">6</div><p class="stat-label">Services, from first screen to support</p></div>
+    <div class="stat"><div class="stat-num" data-count="4">4</div><p class="stat-label">Capability areas we build again and again</p></div>
+    <div class="stat"><div class="stat-num" data-count="2">2</div><p class="stat-label">Languages — Arabic and English, RTL and LTR</p></div>
+  </div>
 </section>
 
 <!-- ================= SERVICES ================= -->
@@ -728,8 +1018,17 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
       <p class="lede">Four kinds of product we build again and again. Yours will be shaped around your business — these are the starting points.</p>
     </div>
 
-    <div class="cards">
-      <article class="card reveal">
+    <div class="filter-row reveal" role="group" aria-label="Filter capabilities">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="platform" aria-pressed="false">Platforms</button>
+      <button class="filter-btn" data-filter="store" aria-pressed="false">Stores</button>
+      <button class="filter-btn" data-filter="dashboard" aria-pressed="false">Dashboards</button>
+      <button class="filter-btn" data-filter="api" aria-pressed="false">APIs</button>
+      <span class="filter-status" id="filterStatus" role="status"></span>
+    </div>
+
+    <div class="cards" id="capCards">
+      <article class="card reveal" data-cat="platform">
         <div class="card-visual" aria-hidden="true">
           <div class="winbar"><i></i><i></i><i></i><span>platform.byteon.sa</span></div>
           <div class="mock">
@@ -758,7 +1057,7 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" data-cat="store">
         <div class="card-visual" aria-hidden="true">
           <div class="winbar"><i></i><i></i><i></i><span>store.byteon.sa</span></div>
           <div class="mock">
@@ -785,7 +1084,7 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" data-cat="dashboard">
         <div class="card-visual" aria-hidden="true">
           <div class="winbar"><i></i><i></i><i></i><span>admin.byteon.sa</span></div>
           <div class="mock">
@@ -814,7 +1113,7 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
         </div>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" data-cat="api">
         <div class="card-visual" aria-hidden="true">
           <div class="winbar"><i></i><i></i><i></i><span>api.byteon.sa</span></div>
           <div class="mock">
@@ -844,11 +1143,141 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
   </div>
 </section>
 
+
+<!-- ================= SELECTED WORK ================= -->
+<section class="panel work" id="work" style="margin-top:clamp(10px,1.8vw,28px)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="label">06 / Selected work</p>
+      <h2>Live on the <span class="bracket"><span class="br">[</span>web<span class="br">]</span></span></h2>
+      <p class="lede">Real websites we built and shipped. Open any of them — every link goes to the live site.</p>
+    </div>
+    <div class="work-tools reveal">
+      <label class="work-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="workSearch" type="search" placeholder="Search work by name or domain…" aria-label="Search selected work">
+      </label>
+      <span class="work-count" id="workCount" role="status"></span>
+    </div>
+    <div class="work-grid" id="workGrid">
+      <article class="work-card reveal" data-search="fit-i fit-i.org">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">F</span><span class="work-index">01 / 12</span></div>
+        <h3 class="work-name">Fit-i</h3>
+        <p class="work-desc">Live website</p>
+        <div class="work-foot">
+          <span class="work-domain">fit-i.org</span>
+          <a class="work-visit" href="https://fit-i.org/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="lanuching lanuching.com">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">L</span><span class="work-index">02 / 12</span></div>
+        <h3 class="work-name">Lanuching</h3>
+        <p class="work-desc">TKAMOL — legal operations platform for firms in Saudi Arabia and Egypt</p>
+        <div class="work-foot">
+          <span class="work-domain">lanuching.com</span>
+          <a class="work-visit" href="https://lanuching.com/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="finnxa finnxa.com">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">F</span><span class="work-index">03 / 12</span></div>
+        <h3 class="work-name">Finnxa</h3>
+        <p class="work-desc">Crypto trading and investment platform in Dubai and the UAE</p>
+        <div class="work-foot">
+          <span class="work-domain">finnxa.com</span>
+          <a class="work-visit" href="https://finnxa.com/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="qrinsa qrinsa.com">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">Q</span><span class="work-index">04 / 12</span></div>
+        <h3 class="work-name">Qrinsa</h3>
+        <p class="work-desc">Live website</p>
+        <div class="work-foot">
+          <span class="work-domain">qrinsa.com</span>
+          <a class="work-visit" href="https://qrinsa.com/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="alamana alamana-eg.net">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">A</span><span class="work-index">05 / 12</span></div>
+        <h3 class="work-name">Alamana</h3>
+        <p class="work-desc">Live website</p>
+        <div class="work-foot">
+          <span class="work-domain">alamana-eg.net</span>
+          <a class="work-visit" href="https://alamana-eg.net/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="rawasi al watan rawasi-al-watan.com">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">R</span><span class="work-index">06 / 12</span></div>
+        <h3 class="work-name">Rawasi Al Watan</h3>
+        <p class="work-desc">Real-estate development and construction company in Jeddah</p>
+        <div class="work-foot">
+          <span class="work-domain">rawasi-al-watan.com</span>
+          <a class="work-visit" href="https://rawasi-al-watan.com/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="abdulaziz ministreet abdulazizministreet.com">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">A</span><span class="work-index">07 / 12</span></div>
+        <h3 class="work-name">Abdulaziz Ministreet</h3>
+        <p class="work-desc">Live website</p>
+        <div class="work-foot">
+          <span class="work-domain">abdulazizministreet.com</span>
+          <a class="work-visit" href="http://abdulazizministreet.com/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="azvyra azvyra.byteon.cloud">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">A</span><span class="work-index">08 / 12</span></div>
+        <h3 class="work-name">Azvyra</h3>
+        <p class="work-desc">Product documentation in Arabic and English</p>
+        <div class="work-foot">
+          <span class="work-domain">azvyra.byteon.cloud</span>
+          <a class="work-visit" href="https://azvyra.byteon.cloud/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="geometric development geometric-development.com">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">G</span><span class="work-index">09 / 12</span></div>
+        <h3 class="work-name">Geometric Development</h3>
+        <p class="work-desc">Live website</p>
+        <div class="work-foot">
+          <span class="work-domain">geometric-development.com</span>
+          <a class="work-visit" href="https://geometric-development.com/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="lsc egyptian energy lsc-egyptianenergy.com">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">L</span><span class="work-index">10 / 12</span></div>
+        <h3 class="work-name">LSC Egyptian Energy</h3>
+        <p class="work-desc">Live website</p>
+        <div class="work-foot">
+          <span class="work-domain">lsc-egyptianenergy.com</span>
+          <a class="work-visit" href="https://lsc-egyptianenergy.com/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="ikomex ikomex.net">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">I</span><span class="work-index">11 / 12</span></div>
+        <h3 class="work-name">Ikomex</h3>
+        <p class="work-desc">Shipping platform bringing carriers together in Saudi Arabia</p>
+        <div class="work-foot">
+          <span class="work-domain">ikomex.net</span>
+          <a class="work-visit" href="https://ikomex.net/en" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="work-card reveal" data-search="wireops wireops.byteon.cloud">
+        <div class="work-top"><span class="work-initial" aria-hidden="true">W</span><span class="work-index">12 / 12</span></div>
+        <h3 class="work-name">WireOps</h3>
+        <p class="work-desc">Operations system for lifting equipment and wire-rope manufacturing</p>
+        <div class="work-foot">
+          <span class="work-domain">wireops.byteon.cloud</span>
+          <a class="work-visit" href="https://wireops.byteon.cloud/" target="_blank" rel="noopener">Visit site <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+    <p class="work-empty" id="workEmpty" hidden>No sites match your search. Try another name or domain.</p>
+  </div>
+</section>
+
 <!-- ================= PROCESS ================= -->
 <section class="chapter process" id="process">
   <div class="wrap">
     <div class="section-head reveal">
-      <p class="label">06 / Process</p>
+      <p class="label">07 / Process</p>
       <h2>How we <span class="bracket"><span class="br">[</span>work<span class="br">]</span></span></h2>
       <p class="lede">Four steps. You always know what is happening, what it costs, and what comes next.</p>
     </div>
@@ -879,7 +1308,7 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
 
 <!-- ================= STACK ================= -->
 <section class="panel stack-panel" id="stack">
-  <p class="label reveal">07 / Technology</p>
+  <p class="label reveal">08 / Technology</p>
   <h2 class="reveal">Our <span class="bracket"><span class="br">[</span>stack<span class="br">]</span></span></h2>
   <p class="lede reveal">Proven tools, chosen for the job. Laravel at the centre, everything else in its place.</p>
   <div class="mosaic reveal">
@@ -895,24 +1324,93 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
   </div>
 </section>
 
+
+<!-- ================= FAQ ================= -->
+<section class="chapter faq" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="label">09 / FAQ</p>
+      <h2>Questions, <span class="bracket"><span class="br">[</span>answered<span class="br">]</span></span></h2>
+      <p class="lede">The things clients ask us before the first line of code.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-btn" aria-expanded="false">
+          <span class="num">01</span><span class="q">How long does a project take?</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body"><div><p>It depends on the scope. Before we start, you get a clear scope and timeline — then we build in short cycles and show you working software as it grows, so you always know where things stand.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" aria-expanded="false">
+          <span class="num">02</span><span class="q">Can you improve our existing website or system?</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body"><div><p>Yes. We start by reviewing what you have — speed, screens, and the system behind them — then agree what to fix, rebuild, or add, in that order.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" aria-expanded="false">
+          <span class="num">03</span><span class="q">Do you build in Arabic and English?</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body"><div><p>Yes. We build bilingual products with proper right-to-left Arabic and left-to-right English, like this page — one system, both languages, no duplicated work.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" aria-expanded="false">
+          <span class="num">04</span><span class="q">What happens after launch?</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body"><div><p>Launch is the start. We monitor the system, fix issues, ship updates, and add small features as your business grows — with a developer who already knows your product.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" aria-expanded="false">
+          <span class="num">05</span><span class="q">How much does it cost?</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body"><div><p>Every project is quoted after we understand the scope, so the price matches the work. You approve the scope and the quote before any code is written — no surprises later.</p></div></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-btn" aria-expanded="false">
+          <span class="num">06</span><span class="q">Which technology do you use?</span><span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-body"><div><p>Laravel at the centre, with PHP, MySQL, JavaScript, and clean HTML and CSS around it. Proven tools, chosen because they stay fast, secure, and easy to maintain.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= CONTACT ================= -->
 <section class="contact" id="contact" style="margin-top:clamp(10px,1.8vw,28px)">
   <div class="pixel-cluster cluster-tl" data-cluster="tl" aria-hidden="true"></div>
   <div class="pixel-cluster cluster-br" data-cluster="br" aria-hidden="true"></div>
   <div class="contact-inner">
-    <p class="label reveal">08 / Contact</p>
+    <p class="label reveal">10 / Contact</p>
     <h2 class="reveal">Have an idea?<br>Let's switch it <span class="on">ON.</span></h2>
     <p class="sub reveal">Tell us what you want to build. Pick a project type, write a few lines, and copy your brief — then send it to us through our website.</p>
 
     <div class="brief reveal">
       <h3>Start your project brief</h3>
-      <p class="hint">What are we building?</p>
+      <div class="brief-steps" aria-hidden="true">
+        <span><b>01</b> Project type</span><span><b>02</b> Your idea</span><span><b>03</b> Features &amp; timeline</span>
+      </div>
+      <div class="brief-progress" aria-hidden="true"><i id="briefProgressBar"></i></div>
+      <p class="brief-progress-label" id="briefProgressLabel" role="status"></p>
+      <p class="hint" style="margin-top:22px">What are we building?</p>
       <div class="chip-row" id="chipRow" role="group" aria-label="Project type">
         <button class="chip-btn" aria-pressed="true" data-type="Web application">Web application</button>
         <button class="chip-btn" aria-pressed="false" data-type="E-commerce store">E-commerce store</button>
         <button class="chip-btn" aria-pressed="false" data-type="Dashboard / admin panel">Dashboard</button>
         <button class="chip-btn" aria-pressed="false" data-type="Backend / API">Backend / API</button>
         <button class="chip-btn" aria-pressed="false" data-type="Something else">Something else</button>
+      </div>
+      <p class="hint sub-label">Features you need (pick any)</p>
+      <div class="chip-row" id="featureRow" role="group" aria-label="Features you need">
+        <button class="chip-btn multi" aria-pressed="false" data-feature="Payments">Payments</button>
+        <button class="chip-btn multi" aria-pressed="false" data-feature="User accounts">User accounts</button>
+        <button class="chip-btn multi" aria-pressed="false" data-feature="Reports & dashboards">Reports</button>
+        <button class="chip-btn multi" aria-pressed="false" data-feature="API integration">API integration</button>
+        <button class="chip-btn multi" aria-pressed="false" data-feature="Arabic + English">Arabic + English</button>
+      </div>
+      <p class="hint sub-label">When do you want to launch?</p>
+      <div class="chip-row" id="timelineRow" role="group" aria-label="Launch timeline">
+        <button class="chip-btn" aria-pressed="false" data-timeline="As soon as possible">As soon as possible</button>
+        <button class="chip-btn" aria-pressed="false" data-timeline="Within 1–3 months">Within 1–3 months</button>
+        <button class="chip-btn" aria-pressed="false" data-timeline="Flexible">Flexible</button>
       </div>
       <label for="briefText">Your idea, in a few lines</label>
       <textarea id="briefText" placeholder="Example: We need a system for our team to manage orders and see daily reports…"></textarea>
@@ -940,8 +1438,10 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
       <ul>
         <li><a href="#services">Services</a></li>
         <li><a href="#build">What we build</a></li>
+        <li><a href="#work">Selected work</a></li>
         <li><a href="#process">How we work</a></li>
         <li><a href="#stack">Stack</a></li>
+        <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
     <div>
@@ -973,7 +1473,7 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
   function setMenu(open){
     document.body.classList.toggle("menu-open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
-    menuBtnText.textContent = open ? "Close" : "Menu";
+    menuBtnText.textContent = typeof tr === "function" ? tr(open ? "Close" : "Menu") : (open ? "Close" : "Menu");
     overlay.setAttribute("aria-hidden", String(!open));
     overlay.querySelectorAll("a").forEach(function(a){ a.tabIndex = open ? 0 : -1; });
   }
@@ -1177,17 +1677,29 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
       chip.setAttribute("aria-pressed", "true");
       selectedType = chip.getAttribute("data-type");
       document.getElementById("copyStatus").textContent = "";
+      if(typeof briefProgress === "function") briefProgress();
     });
   });
   var copyBtn = document.getElementById("copyBtn");
   var copyStatus = document.getElementById("copyStatus");
   copyBtn.addEventListener("click", function(){
     var idea = document.getElementById("briefText").value.trim();
-    var text = "Hello BYTE ON,\n\nProject type: " + selectedType + "\n" +
-      (idea ? "Our idea: " + idea + "\n" : "") +
-      "\nSent from www.byteon.sa";
+    var ar = typeof currentLang !== "undefined" && currentLang === "ar";
+    var feats = (typeof selectedFeatures !== "undefined" && selectedFeatures.length)
+      ? selectedFeatures.map(function(f){ return tr(f); }).join(ar ? "، " : ", ") : "";
+    var text = ar
+      ? "مرحبًا بايت أون،\n\nنوع المشروع: " + tr(selectedType) + "\n" +
+        (feats ? "المزايا المطلوبة: " + feats + "\n" : "") +
+        (typeof selectedTimeline !== "undefined" && selectedTimeline ? "جدول الإطلاق: " + tr(selectedTimeline) + "\n" : "") +
+        (idea ? "فكرتنا: " + idea + "\n" : "") +
+        "\nأُرسل من www.byteon.sa"
+      : "Hello BYTE ON,\n\nProject type: " + selectedType + "\n" +
+        (feats ? "Features needed: " + feats + "\n" : "") +
+        (typeof selectedTimeline !== "undefined" && selectedTimeline ? "Launch timeline: " + selectedTimeline + "\n" : "") +
+        (idea ? "Our idea: " + idea + "\n" : "") +
+        "\nSent from www.byteon.sa";
     function done(ok){
-      copyStatus.textContent = ok ? "✓ Brief copied — paste it anywhere to send." : "Copy failed — select the text and copy manually.";
+      copyStatus.textContent = ok ? (ar ? "✓ نُسخ الملخص — الصقه في أي مكان للإرسال." : "✓ Brief copied — paste it anywhere to send.") : (ar ? "فشل النسخ — حدّد النص وانسخه يدويًا." : "Copy failed — select the text and copy manually.");
       copyStatus.style.color = ok ? "#7ee787" : "#ffb59f";
     }
     if(navigator.clipboard && navigator.clipboard.writeText){
@@ -1205,6 +1717,538 @@ footer{background:var(--black);color:var(--white);border-top:1px solid #26262c;p
       done(ok);
     }
   });
+
+  /* ================= i18n: English / العربية ================= */
+  var AR = {
+    "Skip to content":"تخطَّ إلى المحتوى","Menu":"القائمة","Close":"إغلاق","Search":"بحث",
+    "Home":"الرئيسية","Services":"الخدمات","What we build":"ماذا نبني","Selected work":"أعمال مختارة",
+    "How we work":"كيف نعمل","Stack":"التقنيات","FAQ":"الأسئلة الشائعة","Contact":"تواصل معنا",
+    "Code. Innovate. Transform":"نبرمج. نبتكر. نحوّل","Code. Innovate. Transform.":"نبرمج. نبتكر. نحوّل.",
+    "Programming company":"شركة برمجة","Code.":"نبرمج.","Innovate.":"نبتكر.","Transform":"نحوّل",
+    "BYTE ON builds web software.":"بايت أون تبني برمجيات الويب.",
+    "Web applications, Laravel backends, e-commerce stores, dashboards and APIs — designed, built and kept running by one team.":
+      "تطبيقات ويب، وأنظمة Laravel الخلفية، ومتاجر إلكترونية، ولوحات تحكم، وواجهات برمجية — يصمّمها ويبنيها ويشغّلها فريق واحد.",
+    "Start a project":"ابدأ مشروعك","See services":"استعرض الخدمات","Scroll down ↓":"مرّر للأسفل ↓",
+    "01 / Who we are":"01 / من نحن",
+    "BYTE ON builds web software for businesses that need":"تبني بايت أون برمجيات ويب للشركات التي تحتاج إلى",
+    "more than a website.":"أكثر من مجرد موقع.",
+    "A website tells people what you do. Software does the work — orders, bookings, reports, users, payments. We build the second kind.":
+      "الموقع يخبر الناس بما تفعله، أما البرمجيات فتنجز العمل فعليًا — الطلبات والحجوزات والتقارير والمستخدمون والمدفوعات. نحن نبني النوع الثاني.",
+    "We design the screens people use. We build the system behind them. We keep it running after launch.":
+      "نصمّم الشاشات التي يستخدمها الناس، ونبني النظام الذي يقف خلفها، ونواصل تشغيله بعد الإطلاق.",
+    "Small project or large platform, the work is the same: a clear scope, clean code, and a product your team can actually use every day.":
+      "مشروع صغير أو منصة كبيرة، العمل واحد: نطاق واضح، وكود نظيف، ومنتج يستخدمه فريقك فعليًا كل يوم.",
+    "02 / What we do":"02 / ماذا نفعل","Web applications":"تطبيقات الويب","Laravel backends":"أنظمة Laravel الخلفية",
+    "E-commerce":"التجارة الإلكترونية","Dashboards":"لوحات التحكم","APIs":"الواجهات البرمجية",
+    "Frontends":"الواجهات الأمامية","Admin panels":"لوحات الإدارة","Support":"الدعم",
+    "One team for the full build —":"فريق واحد للبناء الكامل —",
+    "interface, backend, database and launch.":"الواجهة والنظام الخلفي وقاعدة البيانات والإطلاق.",
+    "No hand-offs, no gaps between design and code.":"بلا تسليمات متعثرة، وبلا فجوات بين التصميم والكود.",
+    "03 / In short":"03 / باختصار","Built around Laravel. Built for the web.":"مبني حول Laravel. ومبني للويب.",
+    "Full-stack":"متكامل","front to back":"من الواجهة إلى النظام","our backend":"نظامنا الخلفي",
+    "after launch too":"وبعد الإطلاق أيضًا",
+    "Live websites in our selected work":"موقعًا مباشرًا في أعمالنا المختارة",
+    "Services, from first screen to support":"خدمات، من أول شاشة حتى الدعم",
+    "Capability areas we build again and again":"مجالات قدرة نبنيها مرارًا وتكرارًا",
+    "Languages — Arabic and English, RTL and LTR":"لغتان — العربية والإنجليزية، من اليمين ومن اليسار",
+    "04 / Services":"04 / الخدمات","that ship":"تُسلَّم فعلًا",
+    "Six things we do, done properly. Tap a service to see what is included.":
+      "ست خدمات نقدّمها بإتقان. اضغط على أي خدمة لترى ما تشمله.",
+    "Custom systems built around how your business actually works — users, roles, workflows, and the screens your team opens every morning.":
+      "أنظمة مخصّصة مبنية حول طريقة عمل شركتك فعليًا — المستخدمون والأدوار وسير العمل والشاشات التي يفتحها فريقك كل صباح.",
+    "Custom platforms":"منصات مخصّصة","User accounts":"حسابات المستخدمين","Roles & permissions":"الأدوار والصلاحيات","Workflows":"سير العمل",
+    "Laravel backends & APIs":"أنظمة Laravel وواجهات برمجية",
+    "The engine room. A Laravel backend with a clean database, secure authentication, and an API your website, app or partners can build on.":
+      "غرفة المحرك: نظام Laravel خلفي بقاعدة بيانات نظيفة ومصادقة آمنة وواجهة برمجية يبني عليها موقعك أو تطبيقك أو شركاؤك.",
+    "REST APIs":"واجهات REST","Authentication":"المصادقة","Databases":"قواعد البيانات",
+    "Online stores that are fast to browse and simple to run — catalogue, cart, checkout, orders, and the admin side to manage it all.":
+      "متاجر إلكترونية سريعة التصفح وسهلة الإدارة — الكتالوج والسلة وإتمام الشراء والطلبات وجانب الإدارة للتحكم في كل شيء.",
+    "Catalogue":"الكتالوج","Checkout":"إتمام الشراء","Orders":"الطلبات","Payments":"المدفوعات",
+    "Dashboards & admin panels":"لوحات التحكم والإدارة",
+    "Your data, readable at a glance. Reports, charts, tables and controls — built for the people who have to act on the numbers.":
+      "بياناتك مقروءة من نظرة واحدة: تقارير ورسوم بيانية وجداول وعناصر تحكم — مبنية لمن يتصرّف بناءً على الأرقام.",
+    "Reports":"التقارير","Charts":"الرسوم البيانية","Data tables":"جداول البيانات","Controls":"عناصر التحكم",
+    "Responsive frontends":"واجهات متجاوبة",
+    "Interfaces that work on the phone in your customer's hand and the monitor on your desk. Fast, clear, and easy to tap.":
+      "واجهات تعمل على هاتف عميلك وعلى شاشة مكتبك: سريعة وواضحة وسهلة اللمس.",
+    "Mobile-first":"الجوال أولًا","Fast loading":"تحميل سريع","Clean UI":"واجهة نظيفة","Accessible":"سهلة الوصول",
+    "Support & maintenance":"الدعم والصيانة",
+    "Launch is the start, not the end. Updates, fixes, small features and a developer who already knows your system.":
+      "الإطلاق هو البداية لا النهاية: تحديثات وإصلاحات ومزايا صغيرة ومطوّر يعرف نظامك أصلًا.",
+    "Updates":"التحديثات","Bug fixes":"إصلاح الأخطاء","New features":"مزايا جديدة","Monitoring":"المراقبة",
+    "05 / Capabilities":"05 / القدرات","What we":"ماذا","build":"نبني",
+    "Four kinds of product we build again and again. Yours will be shaped around your business — these are the starting points.":
+      "أربعة أنواع من المنتجات نبنيها مرارًا. منتجك سيُشكَّل حول شركتك — وهذه نقاط البداية.",
+    "All":"الكل","Platforms":"المنصات","Stores":"المتاجر",
+    "Capability — 01":"القدرة — 01","Capability — 02":"القدرة — 02","Capability — 03":"القدرة — 03","Capability — 04":"القدرة — 04",
+    "Business platforms":"منصات الأعمال",
+    "One system for your operation: customers, staff, orders, bookings — whatever your business runs on.":
+      "نظام واحد لعملياتك: العملاء والموظفون والطلبات والحجوزات — أيًّا كان ما تقوم عليه شركتك.",
+    "What's included":"ما الذي يشمله",
+    "User accounts with roles and permissions":"حسابات مستخدمين بالأدوار والصلاحيات",
+    "Workflows that match your real process":"سير عمل يطابق عمليتك الحقيقية",
+    "Search, filters and exports for your data":"بحث وفلاتر وتصدير لبياناتك",
+    "Online stores":"المتاجر الإلكترونية",
+    "A store your customers can buy from in minutes, and you can run without calling a developer.":
+      "متجر يشتري منه عملاؤك في دقائق، وتديره أنت دون الاتصال بمطوّر.",
+    "Product catalogue, cart and checkout":"كتالوج منتجات وسلة وإتمام شراء",
+    "Order management and status tracking":"إدارة الطلبات وتتبّع حالتها",
+    "An admin panel you control yourself":"لوحة إدارة تتحكم فيها بنفسك",
+    "Admin dashboards":"لوحات إدارة",
+    "Numbers you can read in ten seconds, and the controls to act on them in the same screen.":
+      "أرقام تقرأها في عشر ثوانٍ، وعناصر التحكم للتصرف بناءً عليها في الشاشة نفسها.",
+    "Reports and charts from your live data":"تقارير ورسوم بيانية من بياناتك المباشرة",
+    "Tables with search, filters and export":"جداول بالبحث والفلاتر والتصدير",
+    "Settings and controls for your team":"إعدادات وعناصر تحكم لفريقك",
+    "API-connected products":"منتجات مرتبطة بواجهات برمجية",
+    "A solid backend that your website, mobile app or partners can plug into — now and later.":
+      "نظام خلفي متين يتصل به موقعك أو تطبيق الجوال أو شركاؤك — الآن ولاحقًا.",
+    "Clean, documented REST API endpoints":"نقاط واجهة REST نظيفة وموثّقة",
+    "Secure authentication for users and apps":"مصادقة آمنة للمستخدمين والتطبيقات",
+    "Integrations with the services you already use":"تكاملات مع الخدمات التي تستخدمها أصلًا",
+    "06 / Selected work":"06 / أعمال مختارة","Live on the":"مباشرة على","web":"الويب",
+    "Real websites we built and shipped. Open any of them — every link goes to the live site.":
+      "مواقع حقيقية بنيناها وأطلقناها. افتح أيًّا منها — كل رابط يقود إلى الموقع المباشر.",
+    "Search work by name or domain…":"ابحث في الأعمال بالاسم أو النطاق…",
+    "Search selected work":"ابحث في الأعمال المختارة",
+    "Live website":"موقع مباشر","Visit site":"زيارة الموقع",
+    "TKAMOL — legal operations platform for firms in Saudi Arabia and Egypt":
+      "تكامل — منصة عمليات قانونية للمكاتب في السعودية ومصر",
+    "Crypto trading and investment platform in Dubai and the UAE":
+      "منصة تداول واستثمار في العملات الرقمية في دبي والإمارات",
+    "Real-estate development and construction company in Jeddah":
+      "شركة تطوير عقاري وبناء في جدة",
+    "Product documentation in Arabic and English":"توثيق منتج بالعربية والإنجليزية",
+    "Shipping platform bringing carriers together in Saudi Arabia":
+      "منصة شحن تجمع شركات الشحن في السعودية",
+    "Operations system for lifting equipment and wire-rope manufacturing":
+      "نظام عمليات لتصنيع مهمات الرفع وحبال الواير",
+    "No sites match your search. Try another name or domain.":
+      "لا توجد مواقع تطابق بحثك. جرّب اسمًا أو نطاقًا آخر.",
+    "07 / Process":"07 / آلية العمل","How we":"كيف","work":"نعمل",
+    "Four steps. You always know what is happening, what it costs, and what comes next.":
+      "أربع خطوات. تعرف دائمًا ما الذي يحدث، وكم يكلّف، وما الخطوة التالية.",
+    "Understand":"نفهم",
+    "We talk through your idea, your users and your budget. You get a clear scope before any code is written.":
+      "نناقش فكرتك ومستخدميك وميزانيتك. وتحصل على نطاق واضح قبل كتابة أي كود.",
+    "Design":"نصمّم",
+    "We design the screens first, so you can see and approve the product before we build it.":
+      "نصمّم الشاشات أولًا، لترى المنتج وتعتمده قبل أن نبنيه.",
+    "Build":"نبني",
+    "We build in short cycles and show you working software as it grows — not a surprise at the end.":
+      "نبني على دورات قصيرة ونعرض عليك برمجيات تعمل وهي تنمو — لا مفاجأة في النهاية.",
+    "Launch & support":"الإطلاق والدعم",
+    "We launch, watch it run, fix what needs fixing, and keep improving it with you.":
+      "نطلق المنتج ونراقب تشغيله ونصلح ما يحتاج إلى إصلاح ونواصل تحسينه معك.",
+    "08 / Technology":"08 / التقنية","Our":"تقنياتنا","stack":"الأساسية",
+    "Proven tools, chosen for the job. Laravel at the centre, everything else in its place.":
+      "أدوات مجرّبة مختارة للمهمة: Laravel في المركز، وكل شيء آخر في مكانه.",
+    "Backend framework":"إطار النظام الخلفي","Language":"لغة البرمجة","Database":"قاعدة البيانات",
+    "Interactivity":"التفاعلية","Interface":"الواجهة","Templates":"القوالب","Connections":"الاتصالات",
+    "Version control":"إدارة الإصدارات","Responsive":"متجاوب","Every screen":"كل الشاشات",
+    "09 / FAQ":"09 / الأسئلة الشائعة","Questions,":"أسئلة","answered":"بإجاباتها",
+    "The things clients ask us before the first line of code.":
+      "ما يسألنا عنه العملاء قبل أول سطر كود.",
+    "How long does a project take?":"كم يستغرق المشروع؟",
+    "It depends on the scope. Before we start, you get a clear scope and timeline — then we build in short cycles and show you working software as it grows, so you always know where things stand.":
+      "يعتمد ذلك على النطاق. قبل أن نبدأ تحصل على نطاق وجدول زمني واضحين — ثم نبني على دورات قصيرة ونعرض عليك برمجيات تعمل وهي تنمو، لتعرف دائمًا أين تقف الأمور.",
+    "Can you improve our existing website or system?":"هل يمكنكم تطوير موقعنا أو نظامنا الحالي؟",
+    "Yes. We start by reviewing what you have — speed, screens, and the system behind them — then agree what to fix, rebuild, or add, in that order.":
+      "نعم. نبدأ بمراجعة ما لديك — السرعة والشاشات والنظام خلفها — ثم نتفق على ما يُصلَح أو يُعاد بناؤه أو يُضاف، بهذا الترتيب.",
+    "Do you build in Arabic and English?":"هل تبنون بالعربية والإنجليزية؟",
+    "Yes. We build bilingual products with proper right-to-left Arabic and left-to-right English, like this page — one system, both languages, no duplicated work.":
+      "نعم. نبني منتجات ثنائية اللغة بعربية صحيحة من اليمين لليسار وإنجليزية من اليسار لليمين، مثل هذه الصفحة — نظام واحد ولغتان، دون عمل مكرر.",
+    "What happens after launch?":"ماذا يحدث بعد الإطلاق؟",
+    "Launch is the start. We monitor the system, fix issues, ship updates, and add small features as your business grows — with a developer who already knows your product.":
+      "الإطلاق هو البداية. نراقب النظام ونصلح المشكلات ونطلق التحديثات ونضيف مزايا صغيرة مع نمو شركتك — بمطوّر يعرف منتجك أصلًا.",
+    "How much does it cost?":"كم التكلفة؟",
+    "Every project is quoted after we understand the scope, so the price matches the work. You approve the scope and the quote before any code is written — no surprises later.":
+      "كل مشروع يُسعَّر بعد فهم النطاق، ليطابق السعر العمل فعليًا. تعتمد النطاق والعرض قبل كتابة أي كود — بلا مفاجآت لاحقًا.",
+    "Which technology do you use?":"ما التقنية التي تستخدمونها؟",
+    "Laravel at the centre, with PHP, MySQL, JavaScript, and clean HTML and CSS around it. Proven tools, chosen because they stay fast, secure, and easy to maintain.":
+      "Laravel في المركز، وحوله PHP وMySQL وJavaScript وHTML وCSS نظيفة. أدوات مجرّبة اخترناها لأنها تبقى سريعة وآمنة وسهلة الصيانة.",
+    "10 / Contact":"10 / تواصل معنا","Have an idea?":"لديك فكرة؟","Let's switch it":"لنُشغّلها",
+    "Tell us what you want to build. Pick a project type, write a few lines, and copy your brief — then send it to us through our website.":
+      "أخبرنا بما تريد بناءه. اختر نوع المشروع واكتب بضعة أسطر وانسخ ملخصك — ثم أرسله إلينا عبر موقعنا.",
+    "Start your project brief":"ابدأ ملخص مشروعك","Project type":"نوع المشروع","Your idea":"فكرتك",
+    "Features & timeline":"المزايا والجدول الزمني","What are we building?":"ماذا سنبني؟",
+    "Web application":"تطبيق ويب","E-commerce store":"متجر إلكتروني","Dashboard":"لوحة تحكم",
+    "Backend / API":"نظام خلفي / واجهة برمجية","Something else":"شيء آخر",
+    "Dashboard / admin panel":"لوحة تحكم / إدارة","Reports & dashboards":"التقارير ولوحات التحكم",
+    "Features you need (pick any)":"المزايا التي تحتاجها (اختر أيًّا منها)","Features you need":"المزايا التي تحتاجها",
+    "API integration":"تكامل واجهات برمجية","Arabic + English":"العربية + الإنجليزية",
+    "When do you want to launch?":"متى تريد الإطلاق؟","Launch timeline":"جدول الإطلاق",
+    "As soon as possible":"في أقرب وقت ممكن","Within 1–3 months":"خلال 1–3 أشهر","Flexible":"مرن",
+    "Your idea, in a few lines":"فكرتك في بضعة أسطر",
+    "Example: We need a system for our team to manage orders and see daily reports…":
+      "مثال: نحتاج إلى نظام لفريقنا لإدارة الطلبات ورؤية التقارير اليومية…",
+    "Copy project brief":"انسخ ملخص المشروع",
+    "BYTE ON is a programming company building web software with Laravel.":
+      "بايت أون شركة برمجة تبني برمجيات الويب باستخدام Laravel.",
+    "Explore":"استكشف","Back to top ↑":"العودة للأعلى ↑","Back to top":"العودة للأعلى",
+    "Quick navigation":"تنقّل سريع","Quick navigation (Control K)":"تنقّل سريع (Control K)",
+    "Search sections and actions…":"ابحث في الأقسام والإجراءات…",
+    "Search sections and actions":"ابحث في الأقسام والإجراءات",
+    "↑ ↓ Navigate":"↑ ↓ للتنقل","Enter Open":"Enter للفتح","Esc Close":"Esc للإغلاق",
+    "Filter capabilities":"تصفية القدرات","Language / اللغة":"اللغة / Language",
+    "BYTE ON — back to top":"بايت أون — العودة للأعلى","Main":"الرئيسية","Service areas":"مجالات الخدمة",
+    "Example terminal: BYTE ON switching a project on":"مثال على الطرفية: بايت أون تُشغّل مشروعًا"
+  };
+  var currentLang = "en";
+  function tr(text){ return currentLang === "ar" && AR[text] ? AR[text] : text; }
+  var originalText = new WeakMap(), originalAttr = new WeakMap();
+  function norm(t){ return t.replace(/\s+/g, " ").trim(); }
+  function applyLang(lang){
+    currentLang = lang === "ar" ? "ar" : "en";
+    var ar = currentLang === "ar";
+    document.documentElement.lang = ar ? "ar" : "en";
+    document.documentElement.dir = ar ? "rtl" : "ltr";
+    document.title = ar ? "بايت أون — نبرمج. نبتكر. نحوّل." : "BYTE ON — Code. Innovate. Transform.";
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute("content", ar
+      ? "بايت أون شركة برمجة تبني تطبيقات الويب وأنظمة Laravel والمتاجر الإلكترونية ولوحات التحكم والواجهات البرمجية — بالعربية والإنجليزية."
+      : "BYTE ON is a programming company. We build web applications, Laravel backends, e-commerce stores, dashboards and APIs. Code. Innovate. Transform.");
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        var p = node.parentElement;
+        if(!p || p.closest("script,style,.terminal,.footer-brand,.brand,.preloader,.work-name,.work-domain,.work-initial")) return NodeFilter.FILTER_REJECT;
+        return norm(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    while(walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      if(!originalText.has(node)) originalText.set(node, node.nodeValue);
+      var orig = originalText.get(node), key = norm(orig);
+      if(ar && AR[key]){
+        var lead = orig.match(/^\s*/)[0], tail = orig.match(/\s*$/)[0];
+        node.nodeValue = lead + AR[key] + tail;
+      } else { node.nodeValue = orig; }
+    });
+    document.querySelectorAll("[placeholder],[aria-label]").forEach(function(el){
+      ["placeholder","aria-label"].forEach(function(attr){
+        if(!el.hasAttribute(attr)) return;
+        var store = originalAttr.get(el) || {};
+        if(!(attr in store)){ store[attr] = el.getAttribute(attr); originalAttr.set(el, store); }
+        var key = norm(store[attr]);
+        el.setAttribute(attr, ar && AR[key] ? AR[key] : store[attr]);
+      });
+    });
+    document.querySelectorAll(".lang-switch button").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === currentLang));
+    });
+    if(typeof refreshDynamic === "function") refreshDynamic();
+  }
+  document.querySelectorAll(".lang-switch button").forEach(function(b){
+    b.addEventListener("click", function(){ applyLang(b.getAttribute("data-lang")); });
+  });
+  var initialLang = "en";
+  try{
+    var q = new URLSearchParams(window.location.search).get("lang");
+    if(q === "ar" || q === "en") initialLang = q;
+    else if((navigator.language || "").toLowerCase().indexOf("ar") === 0) initialLang = "ar";
+  }catch(e){}
+  applyLang(initialLang);
+
+  /* ================= preloader ================= */
+  var preloader = document.getElementById("preloader");
+  if(preloader){
+    var hidePre = function(){ preloader.classList.add("done"); };
+    if(reduced) hidePre();
+    else {
+      setTimeout(hidePre, 850);
+      preloader.addEventListener("click", hidePre);
+    }
+  }
+
+  /* ================= scroll progress, parallax, back-to-top ================= */
+  var progressBar = document.getElementById("scrollProgress");
+  var backTop = document.getElementById("backTop");
+  var parallaxEls = Array.prototype.slice.call(document.querySelectorAll("[data-parallax]"));
+  var scrollTicking = false;
+  function onScroll(){
+    var y = window.scrollY || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if(progressBar) progressBar.style.transform = "scaleX(" + (max > 0 ? Math.min(1, y / max) : 0) + ")";
+    if(backTop) backTop.classList.toggle("show", y > 700);
+    if(!reduced && window.innerWidth > 720){
+      parallaxEls.forEach(function(el){
+        var f = parseFloat(el.getAttribute("data-parallax")) || 0;
+        el.style.transform = "translateY(" + Math.min(60, y * f) + "px)";
+      });
+    }
+    scrollTicking = false;
+  }
+  window.addEventListener("scroll", function(){
+    if(!scrollTicking){ scrollTicking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+  if(backTop) backTop.addEventListener("click", function(){
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+
+  /* ================= custom cursor + magnetic buttons ================= */
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if(finePointer && !reduced){
+    var ring = document.getElementById("cursorRing"), dot = document.getElementById("cursorDot");
+    var mx = -100, my = -100, rx = -100, ry = -100, cursorRaf = null;
+    function cursorLoop(){
+      rx += (mx - rx) * .16; ry += (my - ry) * .16;
+      ring.style.transform = "translate(" + (rx - ring.offsetWidth / 2) + "px," + (ry - ring.offsetHeight / 2) + "px)";
+      dot.style.transform = "translate(" + (mx - 3) + "px," + (my - 3) + "px)";
+      if(Math.abs(mx - rx) > .4 || Math.abs(my - ry) > .4) cursorRaf = requestAnimationFrame(cursorLoop);
+      else cursorRaf = null;
+    }
+    document.addEventListener("pointermove", function(e){
+      mx = e.clientX; my = e.clientY;
+      ring.style.opacity = "1"; dot.style.opacity = "1";
+      var hot = e.target.closest && e.target.closest("a,button,input,textarea,.tile,.work-card");
+      ring.classList.toggle("grow", !!hot);
+      if(!cursorRaf) cursorRaf = requestAnimationFrame(cursorLoop);
+    }, { passive: true });
+    document.addEventListener("pointerleave", function(){ ring.style.opacity = "0"; dot.style.opacity = "0"; });
+
+    document.querySelectorAll(".magnetic").forEach(function(el){
+      el.addEventListener("pointermove", function(e){
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - r.left - r.width / 2) / r.width;
+        var dy = (e.clientY - r.top - r.height / 2) / r.height;
+        el.style.transform = "translate(" + dx * 10 + "px," + dy * 8 + "px)";
+      });
+      el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+    });
+
+    /* tilt on capability cards */
+    document.querySelectorAll("#capCards .card").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - .5;
+        var py = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = "translateY(-6px) rotateX(" + (-py * 5) + "deg) rotateY(" + (px * 6) + "deg)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  }
+
+  /* ================= animated counters (honest counts) ================= */
+  var counters = document.querySelectorAll("[data-count]");
+  function runCounter(el){
+    var target = parseInt(el.getAttribute("data-count"), 10) || 0;
+    if(reduced){ el.textContent = target; return; }
+    var start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min(1, (ts - start) / 950);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if("IntersectionObserver" in window && !reduced){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ runCounter(en.target); cio.unobserve(en.target); }
+      });
+    }, { threshold: .4 });
+    counters.forEach(function(el){ el.textContent = "0"; cio.observe(el); });
+    setTimeout(function(){ counters.forEach(function(el){
+      if(el.textContent === "0") runCounter(el);
+    }); }, 4000);
+  }
+
+  /* ================= capability filter ================= */
+  var filterStatus = document.getElementById("filterStatus");
+  var capCards = Array.prototype.slice.call(document.querySelectorAll("#capCards .card"));
+  var activeFilter = "all";
+  function applyFilter(){
+    var shown = 0;
+    capCards.forEach(function(card){
+      var show = activeFilter === "all" || card.getAttribute("data-cat") === activeFilter;
+      card.classList.toggle("filtered-out", !show);
+      if(show) shown++;
+    });
+    if(filterStatus) filterStatus.textContent = currentLang === "ar"
+      ? "عرض " + shown + " من " + capCards.length
+      : "Showing " + shown + " of " + capCards.length;
+  }
+  document.querySelectorAll(".filter-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".filter-btn").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      activeFilter = btn.getAttribute("data-filter");
+      applyFilter();
+    });
+  });
+
+  /* ================= work search ================= */
+  var workSearch = document.getElementById("workSearch");
+  var workCards = Array.prototype.slice.call(document.querySelectorAll(".work-card"));
+  var workCount = document.getElementById("workCount");
+  var workEmpty = document.getElementById("workEmpty");
+  function applyWorkSearch(){
+    var q = (workSearch.value || "").trim().toLowerCase(), shown = 0;
+    workCards.forEach(function(card){
+      var hay = (card.getAttribute("data-search") + " " + card.textContent).toLowerCase();
+      var show = !q || hay.indexOf(q) !== -1;
+      card.classList.toggle("hidden-card", !show);
+      if(show) shown++;
+    });
+    if(workCount) workCount.textContent = currentLang === "ar"
+      ? shown + " من " + workCards.length + " موقعًا"
+      : shown + " of " + workCards.length + " sites";
+    if(workEmpty) workEmpty.hidden = shown !== 0;
+  }
+  if(workSearch) workSearch.addEventListener("input", applyWorkSearch);
+
+  /* ================= FAQ accordion ================= */
+  document.querySelectorAll(".faq-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var item = btn.closest(".faq-item");
+      var willOpen = !item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(other){
+        other.classList.remove("open");
+        other.querySelector(".faq-btn").setAttribute("aria-expanded", "false");
+      });
+      item.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+
+  /* ================= brief builder: features, timeline, progress ================= */
+  var selectedFeatures = [], selectedTimeline = "";
+  function briefProgress(){
+    var idea = document.getElementById("briefText").value.trim();
+    var pct = 25 + (idea.length >= 10 ? 35 : idea.length ? 15 : 0)
+      + (selectedFeatures.length ? 20 : 0) + (selectedTimeline ? 20 : 0);
+    var bar = document.getElementById("briefProgressBar");
+    var label = document.getElementById("briefProgressLabel");
+    if(bar) bar.style.width = pct + "%";
+    if(label) label.textContent = currentLang === "ar"
+      ? "اكتمل ملخصك بنسبة " + pct + "٪"
+      : "Your brief is " + pct + "% complete";
+    return pct;
+  }
+  document.querySelectorAll("#featureRow .chip-btn").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var on = chip.getAttribute("aria-pressed") !== "true";
+      chip.setAttribute("aria-pressed", String(on));
+      var f = chip.getAttribute("data-feature");
+      selectedFeatures = on
+        ? selectedFeatures.concat([f])
+        : selectedFeatures.filter(function(x){ return x !== f; });
+      briefProgress();
+    });
+  });
+  document.querySelectorAll("#timelineRow .chip-btn").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      var was = chip.getAttribute("aria-pressed") === "true";
+      document.querySelectorAll("#timelineRow .chip-btn").forEach(function(c){ c.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", String(!was));
+      selectedTimeline = was ? "" : chip.getAttribute("data-timeline");
+      briefProgress();
+    });
+  });
+  document.getElementById("briefText").addEventListener("input", briefProgress);
+
+  /* ================= command palette ================= */
+  var palette = document.getElementById("palette");
+  var paletteInput = document.getElementById("paletteInput");
+  var paletteList = document.getElementById("paletteList");
+  var paletteItems = [], paletteIndex = 0, lastFocus = null;
+  function paletteActions(){
+    var ar = currentLang === "ar";
+    var nav = [
+      ["01", "Home", "#top"], ["02", "Services", "#services"], ["03", "What we build", "#build"],
+      ["04", "Selected work", "#work"], ["05", "How we work", "#process"], ["06", "Stack", "#stack"],
+      ["07", "FAQ", "#faq"], ["08", "Contact", "#contact"]
+    ].map(function(n){ return { key: n[0], label: tr(n[1]), search: n[1] + " " + tr(n[1]), run: function(){ goTo(n[2]); } }; });
+    nav.push({ key: "⌘", label: ar ? "Switch to English" : "التبديل إلى العربية",
+      search: "language arabic english عربي لغة",
+      run: function(){ applyLang(ar ? "en" : "ar"); } });
+    nav.push({ key: "→", label: tr("Start a project"), search: "start project brief مشروع",
+      run: function(){ goTo("#contact"); } });
+    return nav;
+  }
+  function goTo(hash){
+    var el = document.querySelector(hash);
+    if(el) el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  }
+  function renderPalette(){
+    var q = (paletteInput.value || "").trim().toLowerCase();
+    paletteItems = paletteActions().filter(function(a){
+      return !q || a.search.toLowerCase().indexOf(q) !== -1 || a.label.toLowerCase().indexOf(q) !== -1;
+    });
+    paletteIndex = 0;
+    paletteList.innerHTML = "";
+    if(!paletteItems.length){
+      var empty = document.createElement("div");
+      empty.className = "palette-empty";
+      empty.textContent = currentLang === "ar" ? "لا نتائج. جرّب كلمة أخرى." : "No matches. Try another word.";
+      paletteList.appendChild(empty);
+      return;
+    }
+    paletteItems.forEach(function(a, i){
+      var btn = document.createElement("button");
+      btn.className = "palette-item" + (i === paletteIndex ? " active" : "");
+      btn.setAttribute("role", "option");
+      btn.innerHTML = "<small></small><span></span>";
+      btn.querySelector("small").textContent = a.key;
+      btn.querySelector("span").textContent = a.label;
+      btn.addEventListener("click", function(){ closePalette(); a.run(); });
+      btn.addEventListener("pointermove", function(){ setPaletteIndex(i); });
+      paletteList.appendChild(btn);
+    });
+  }
+  function setPaletteIndex(i){
+    paletteIndex = Math.max(0, Math.min(paletteItems.length - 1, i));
+    paletteList.querySelectorAll(".palette-item").forEach(function(el, j){
+      el.classList.toggle("active", j === paletteIndex);
+      if(j === paletteIndex) el.scrollIntoView({ block: "nearest" });
+    });
+  }
+  function openPalette(){
+    lastFocus = document.activeElement;
+    palette.hidden = false;
+    paletteInput.value = "";
+    renderPalette();
+    paletteInput.focus();
+  }
+  function closePalette(){
+    palette.hidden = true;
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  var paletteBtn = document.getElementById("paletteBtn");
+  if(paletteBtn) paletteBtn.addEventListener("click", openPalette);
+  paletteInput.addEventListener("input", renderPalette);
+  palette.addEventListener("click", function(e){ if(e.target === palette) closePalette(); });
+  document.addEventListener("keydown", function(e){
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k"){
+      e.preventDefault();
+      palette.hidden ? openPalette() : closePalette();
+      return;
+    }
+    if(palette.hidden) return;
+    if(e.key === "Escape"){ closePalette(); }
+    else if(e.key === "ArrowDown"){ e.preventDefault(); setPaletteIndex(paletteIndex + 1); }
+    else if(e.key === "ArrowUp"){ e.preventDefault(); setPaletteIndex(paletteIndex - 1); }
+    else if(e.key === "Enter" && paletteItems[paletteIndex]){
+      var action = paletteItems[paletteIndex];
+      closePalette(); action.run();
+    }
+  });
+
+  /* refresh language-dependent dynamic labels */
+  function refreshDynamic(){
+    if(!capCards || !palette) return;
+    var mbt = document.getElementById("menuBtnText");
+    if(mbt) mbt.textContent = tr(document.body.classList.contains("menu-open") ? "Close" : "Menu");
+    applyFilter();
+    applyWorkSearch();
+    briefProgress();
+    if(!palette.hidden) renderPalette();
+  }
+  refreshDynamic();
+
 })();
 </script>
 </body>
