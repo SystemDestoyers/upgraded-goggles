@@ -21,6 +21,9 @@ class ContentController extends Controller
     {
         $content = Cache::remember('site-content', 3600, fn () => [
             'settings' => Setting::get('site', []),
+            // CMS colour theme (all site colours); frontend merges over
+            // its bundled V2 monochrome defaults and applies as CSS vars.
+            'theme' => Setting::get('theme', []),
             'services' => Service::active()->ordered()->get(),
             'projects' => Project::active()->ordered()->get(),
             'team' => TeamMember::active()->ordered()->get(),

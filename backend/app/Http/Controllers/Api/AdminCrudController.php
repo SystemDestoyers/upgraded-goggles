@@ -53,30 +53,49 @@ class AdminCrudController extends Controller
     {
         abort_if($type === 'leads', 405, 'Leads are created by the public form.');
         $model = $this->model($type);
-        $record = $model::create($request->validate($this->types[$type][1]));
-        $this->changed($type, $record->id, 'created');
+        $record = $model::create($request->validate($this->rules($request, $type)));
+        $this->changed($type, $record);
         return response()->json(['data' => $record], 201);
     }
     public function update(Request $request, string $type, int $id): JsonResponse
     {
         $model = $this->model($type);
         $record = $model::findOrFail($id);
-        $rules = collect($this->types[$type][1])
+        $rules = collect($this->rules($request, $type, $record))
             ->map(fn ($r) => str_replace('required', 'sometimes', $r))->all();
         $record->update($request->validate($rules));
-        $this->changed($type, $record->id, 'updated');
+        $this->changed($type, $record->fresh());
         return response()->json(['data' => $record->fresh()]);
     }
     public function destroy(string $type, int $id): JsonResponse
     {
         $model = $this->model($type);
-        $model::findOrFail($id)->delete();
-        $this->changed($type, $id, 'deleted');
+        $record = $model::findOrFail($id);
+        $record->delete();
+        $this->changed($type, $record, 'deleted');
         return response()->json(['ok' => true]);
     }
-    protected function changed(string $type, ?int $id, string $action): void
+    /**
+     * Validation rules for a type. The `theme` settings record is special:
+     * its value must be an object of hex colour tokens (the CMS colour
+     * pattern) — every value a #rgb/#rrggbb/#rrggbbaa hex string.
+     */
+    protected function rules(Request $request, string $type, mixed $record = null): array
+    {
+        $rules = $this->types[$type][1];
+        $key = $request->input('key', $record?->key);
+        if ($type === 'settings' && $key === 'theme') {
+            $rules['value'] = 'required|array';
+            $rules['value.*'] = ['required', 'string',
+                'regex:/^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/'];
+        }
+        return $rules;
+    }
+    protected function changed(string $type, mixed $record, string $action = 'updated'): void
     {
         Cache::forget('site-content');
-        broadcast(new ContentUpdated($type, $id, $action));
+        $theme = ($type === 'settings' && ($record?->key ?? null) === 'theme')
+            ? $record->value : null;
+        broadcast(new ContentUpdated($type, $record?->id, $action, $theme));
     }
 }

@@ -24,7 +24,7 @@ export default function ContactForm({ locale, settings }: { locale: Locale; sett
       setState(res.ok ? "sent" : "error");
     } catch { setState("error"); }
   }
-  const input = "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-white placeholder:text-white/35";
+  const input = "w-full rounded-xl border border-line bg-main/5 px-4 py-3 text-main placeholder:text-muted";
   return (
     <form onSubmit={onSubmit} className="grid gap-4" aria-label={messages[locale].sections.contact}>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -32,18 +32,18 @@ export default function ContactForm({ locale, settings }: { locale: Locale; sett
         <label className="grid gap-2 text-sm">{t.email}<input required type="email" name="email" autoComplete="email" className={input} dir="ltr" /></label>
         <label className="grid gap-2 text-sm">{t.phone}<input name="phone" autoComplete="tel" className={input} dir="ltr" /></label>
         <label className="grid gap-2 text-sm">{t.type}
-          <select name="type" className={input}>{t.types.map((x) => <option key={x} className="text-black">{x}</option>)}</select>
+          <select name="type" className={input}>{t.types.map((x) => <option key={x} className="text-btntext">{x}</option>)}</select>
         </label>
       </div>
       <label className="grid gap-2 text-sm">{t.message}<textarea required name="message" rows={5} className={input} /></label>
-      <button disabled={state === "sending"} className="rounded-full bg-white px-8 py-3.5 font-bold text-black transition hover:bg-silver disabled:opacity-60">
+      <button disabled={state === "sending"} className="rounded-full bg-btn px-8 py-3.5 font-bold text-btntext transition hover:bg-btnhover disabled:opacity-60">
         {state === "sending" ? t.sending : t.send}
       </button>
-      {state === "sent" && <p role="status" className="text-emerald-300">{t.sent}</p>}
-      <p className="text-sm text-white/60">{t.fallback}{" "}
-        <a className="font-semibold text-white underline" target="_blank" rel="noopener noreferrer"
+      {state === "sent" && <p role="status" className="text-success">{t.sent}</p>}
+      <p className="text-sm text-main/60">{t.fallback}{" "}
+        <a className="font-semibold text-main underline" target="_blank" rel="noopener noreferrer"
            href={`${settings.whatsapp}?text=${encodeURIComponent(brief || "Hello BYTE ON, I want to start a project.")}`}>{t.whatsapp}</a>
-        {" · "}<a className="font-semibold text-white underline" href={`mailto:${settings.email}`}>{settings.email}</a>
+        {" · "}<a className="font-semibold text-main underline" href={`mailto:${settings.email}`}>{settings.email}</a>
       </p>
     </form>
   );

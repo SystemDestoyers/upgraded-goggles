@@ -1,23 +1,97 @@
 @import "tailwindcss";
-@theme {
-  --color-ink: #050505; --color-coal: #0c0c0e; --color-panel: #141416;
-  --color-silver: #c9ccd1; --color-mist: #8b8f98; --color-paper: #f4f4f2;
-  --color-accent: #ff3b1f;
+
+/*
+ * Theme tokens: every colour comes from --byteon-* CSS variables, set on
+ * <html> from the CMS theme (lib/theme.ts) during SSR and updated realtime.
+ * :root values below are only the no-CMS fallback (= V2 monochrome palette).
+ * Tailwind utilities (bg-base, text-main, border-line, ...) map to the vars
+ * via @theme inline, so CMS colour changes restyle the whole site live.
+ */
+:root {
+  --byteon-bg: #060607; --byteon-bg-alt: #101013; --byteon-surface: #17171b;
+  --byteon-surface2: #26262c; --byteon-text: #f5f5f2; --byteon-text-muted: #a9a9ae;
+  --byteon-inverse-bg: #ffffff; --byteon-inverse-text: #101013;
+  --byteon-inverse-muted: #5c5c60; --byteon-grey-section: #e9e9e6;
+  --byteon-accent: #ff3a17; --byteon-silver-light: #f4f4f6; --byteon-silver: #c9c9d1;
+  --byteon-silver-mid: #8e8e97; --byteon-silver-dark: #3c3c42;
+  --byteon-border: #33333b; --byteon-border-inverse: #d9d9d4;
+  --byteon-button-bg: #f5f5f2; --byteon-button-text: #060607;
+  --byteon-button-hover-bg: #c9c9d1; --byteon-marquee-bg: #101013;
+  --byteon-marquee-text: #f5f5f2; --byteon-gradient-from: #f4f4f6;
+  --byteon-gradient-mid: #b9b9c1; --byteon-gradient-to: #8e8e97;
+  --byteon-selection-bg: #f5f5f2; --byteon-selection-text: #060607;
+  --byteon-success: #34d399; --byteon-warning: #fbbf24; --byteon-error: #fca5a5;
+}
+@theme inline {
+  --color-base: var(--byteon-bg);
+  --color-basealt: var(--byteon-bg-alt);
+  --color-surface: var(--byteon-surface);
+  --color-surface2: var(--byteon-surface2);
+  --color-main: var(--byteon-text);
+  --color-muted: var(--byteon-text-muted);
+  --color-inverse: var(--byteon-inverse-bg);
+  --color-inversetext: var(--byteon-inverse-text);
+  --color-inversemuted: var(--byteon-inverse-muted);
+  --color-greysection: var(--byteon-grey-section);
+  --color-accent: var(--byteon-accent);
+  --color-silverlight: var(--byteon-silver-light);
+  --color-silver: var(--byteon-silver);
+  --color-silvermid: var(--byteon-silver-mid);
+  --color-silverdark: var(--byteon-silver-dark);
+  --color-line: var(--byteon-border);
+  --color-lineinverse: var(--byteon-border-inverse);
+  --color-btn: var(--byteon-button-bg);
+  --color-btntext: var(--byteon-button-text);
+  --color-btnhover: var(--byteon-button-hover-bg);
+  --color-marquee: var(--byteon-marquee-bg);
+  --color-marqueetext: var(--byteon-marquee-text);
+  --color-success: var(--byteon-success);
+  --color-warning: var(--byteon-warning);
+  --color-error: var(--byteon-error);
   --font-sans: "Archivo", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 html { scroll-behavior: auto; }
-body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); overflow-x: hidden; }
-::selection { background: #fff; color: #000; }
-.chrome { background: linear-gradient(135deg,#f8f8f8 0%,#9a9ea6 28%,#e8eaed 50%,#6d7078 72%,#d7dade 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
-.metal { background: linear-gradient(145deg,#2a2b2e,#101012 55%,#232427); border: 1px solid #ffffff22; }
-.grid-bg { background-image: linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px); background-size: 72px 72px; }
+body { background: var(--byteon-bg); color: var(--byteon-text); font-family: var(--font-sans); overflow-x: hidden; }
+::selection { background: var(--byteon-selection-bg); color: var(--byteon-selection-text); }
+.chrome {
+  background: linear-gradient(115deg, var(--byteon-gradient-from) 0%, var(--byteon-gradient-mid) 32%,
+    var(--byteon-gradient-from) 52%, var(--byteon-gradient-to) 72%, var(--byteon-gradient-mid) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.metal {
+  background: linear-gradient(145deg, var(--byteon-surface2), var(--byteon-bg-alt) 55%, var(--byteon-surface));
+  border: 1px solid var(--byteon-border);
+}
+.chrome-ring {
+  background: conic-gradient(from 210deg, var(--byteon-gradient-to), var(--byteon-gradient-from),
+    var(--byteon-gradient-mid), var(--byteon-silver-dark), var(--byteon-gradient-from), var(--byteon-gradient-to));
+}
+.grid-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--byteon-text) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--byteon-text) 5%, transparent) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+.tile-bg {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--byteon-text) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--byteon-text) 7%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.outline-word { color: transparent; -webkit-text-stroke: 2px var(--byteon-text); }
+.diagonal-streak {
+  background: linear-gradient(115deg, transparent 42%,
+    color-mix(in srgb, var(--byteon-silver) 16%, transparent) 50%, transparent 58%);
+}
+.panel { margin-inline: clamp(8px, 1.6vw, 26px); border-radius: clamp(24px, 4vw, 52px); overflow: hidden; position: relative; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee-track { animation: marquee 28s linear infinite; }
 [dir="rtl"] .marquee-track { animation-direction: reverse; }
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+.cursor-blink { animation: blink 1.1s steps(1) infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-  *,*::before,*::after { transition-duration: .01ms !important; }
+  .marquee-track, .cursor-blink { animation: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
 }
-:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--byteon-silver); outline-offset: 3px; }

@@ -29,6 +29,13 @@ it is unused by V3 and can be removed in the GitHub UI.)
 No Filament: the CMS dashboard is a custom Next.js admin (`/admin`) in the
 same design system as the public site, talking to the Laravel API.
 
+**Design:** the public frontend follows the V2 website (`byteon-brand-v2`
+branch) — black pixel hero with terminal + ticker, paper manifesto and
+statements, rounded ink marquee panel, silver facts panel, paper services,
+grey capabilities panel, black Selected Work panel, paper process, black
+stack panel, paper FAQ, "We build smarter together" poster, and black
+contact with the Ahmed Elnakieb chrome-ring card.
+
 ## Structure
 
 - `frontend/src/app/[locale]/` — public site (EN/AR, RTL), SEO metadata
@@ -78,6 +85,31 @@ npm run build                     # production build (verified)
 
 Without `NEXT_PUBLIC_API_URL` the frontend uses bundled fallback content —
 useful for design work; the admin needs the API.
+
+## Theme colours (CMS-controlled)
+
+Every colour on the site — backgrounds, text, inverse sections, silver
+scale, accent dot, borders, buttons, marquee, chrome gradient, selection,
+admin status colours, even the 3D cube — is a token controlled from the CMS:
+
+1. Admin opens `/admin` → **Theme Colours**: preset palettes (BYTE ON
+   Monochrome = V2 default, Silver Light, Graphite Gold, Deep Teal) plus a
+   colour picker + hex input per token, with live preview.
+2. Save writes the `theme` record in Laravel `settings` (validated: every
+   value must be a hex colour) via the Sanctum API.
+3. `GET /api/v1/content` serves `theme`; Next.js applies it as `--byteon-*`
+   CSS variables on `<html>` during server render (no flash). Tailwind
+   utilities map to those variables (`@theme inline` in `globals.css`), and
+   no component hard-codes a colour.
+4. The save broadcasts `ContentUpdated` **with the theme payload**, so open
+   pages recolour realtime without reload. Without a backend, the bundled
+   fallback theme (V2 palette, `frontend/src/lib/theme.ts`) is used.
+
+**Add a colour token:** add it to `THEME_TOKENS` + `DEFAULT_THEME` in
+`frontend/src/lib/theme.ts`, add the `--byteon-*` fallback + Tailwind mapping
+in `frontend/src/app/globals.css`, seed it in `DatabaseSeeder`, then use the
+utility/`var()` anywhere. The admin editor picks it up automatically.
+**Add a preset:** one entry in `THEME_PRESETS` in `lib/theme.ts`.
 
 ## Realtime flow
 

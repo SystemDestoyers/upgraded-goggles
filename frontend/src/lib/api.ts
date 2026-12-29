@@ -1,5 +1,6 @@
 import { fallbackContent } from "@/content/fallback";
 import type { SiteContent } from "@/lib/types";
+import { sanitizeTheme } from "@/lib/theme";
 
 /**
  * Content layer. Fetches live content from the Laravel CMS API when
@@ -17,7 +18,7 @@ export async function getContent(): Promise<SiteContent> {
     });
     if (!res.ok) return fallbackContent;
     const data = (await res.json()) as Partial<SiteContent>;
-    return { ...fallbackContent, ...data };
+    return { ...fallbackContent, ...data, theme: sanitizeTheme(data.theme) };
   } catch {
     return fallbackContent;
   }

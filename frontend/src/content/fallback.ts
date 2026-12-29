@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/lib/types";
+import { DEFAULT_THEME } from "@/lib/theme";
 /**
  * Bundled fallback content. Mirrors the Laravel CMS seeders so the site
  * renders fully with no backend running. When NEXT_PUBLIC_API_URL is set,
@@ -6,6 +7,7 @@ import type { SiteContent } from "@/lib/types";
  * editing copy, or edit only in the CMS once it is deployed.
  */
 export const fallbackContent: SiteContent = {
+  theme: DEFAULT_THEME,
   settings: {
     phone: "+966 503150506", whatsapp: "https://wa.me/966503150506",
     email: "info@byteon.sa", domain: "www.byteon.sa",

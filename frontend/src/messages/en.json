@@ -16,7 +16,26 @@
     "develop": "Develop | Innovate | Grow",
     "cta": "Start a project",
     "work": "See our work",
-    "scroll": "Scroll"
+    "scroll": "Scroll",
+    "code1": "const innovation = build();",
+    "code2": "return excellence;",
+    "seeServices": "See services",
+    "terminalTitle": "byteon — terminal",
+    "terminalLines": [
+      "$ byteon init your-idea",
+      "// designing screens…",
+      "// building backend…",
+      "✓ status: \"ON\""
+    ],
+    "ticker": [
+      "Laravel backends",
+      "Web applications",
+      "E-commerce",
+      "Dashboards",
+      "APIs",
+      "Jeddah, Saudi Arabia",
+      "www.byteon.sa"
+    ]
   },
   "sections": {
     "services": "What we do",
@@ -33,7 +52,102 @@
       "Built with precision",
       "Code. Create. Connect.",
       "Engineered for what's next"
-    ]
+    ],
+    "whoKicker": "01 / Who we are",
+    "whoTitle": "BYTE ON builds web software for businesses that need more than a website.",
+    "whoBody": [
+      "A website tells people what you do. Software does the work — orders, bookings, reports, users, payments. We build the second kind.",
+      "We design the screens people use. We build the system behind them. We keep it running after launch.",
+      "Small project or large platform, the work is the same: a clear scope, clean code, and a product your team can actually use every day."
+    ],
+    "statementsKicker": "How it feels to work with us",
+    "statementLines": [
+      "Screens people open every morning.",
+      "Systems that do the real work.",
+      "Arabic and English. One product.",
+      "Launched — then kept running."
+    ],
+    "areasKicker": "02 / What we do",
+    "areas": [
+      "Web applications",
+      "Laravel backends",
+      "E-commerce",
+      "Dashboards",
+      "APIs",
+      "Frontends",
+      "Admin panels",
+      "Support"
+    ],
+    "areasNote": "One team for the full build — interface, backend, database and launch. No hand-offs, no gaps between design and code.",
+    "factsKicker": "03 / In short",
+    "factsTitle": "Built around Laravel. Built for the web.",
+    "facts": [
+      [
+        "12",
+        "Live websites in our selected work"
+      ],
+      [
+        "6",
+        "Services, from first screen to support"
+      ],
+      [
+        "4",
+        "Capability areas we build again and again"
+      ],
+      [
+        "2",
+        "Languages — Arabic and English, RTL and LTR"
+      ]
+    ],
+    "servicesKicker": "04 / Services",
+    "servicesTitleA": "Services",
+    "servicesTitleB": "that ship",
+    "servicesSub": "Six things we do, done properly. Tap a service to see what is included.",
+    "buildKicker": "05 / Capabilities",
+    "buildTitleA": "What we",
+    "buildTitleB": "build",
+    "buildSub": "Four kinds of product we build again and again. Yours will be shaped around your business — these are the starting points.",
+    "capabilities": [
+      [
+        "Business platforms",
+        "One system for your operation: customers, staff, orders, bookings — whatever your business runs on."
+      ],
+      [
+        "Online stores",
+        "A store your customers can buy from in minutes, with payments, shipping and inventory behind it."
+      ],
+      [
+        "Admin dashboards",
+        "The control room for your product — content, users, orders and reports, edited by your team."
+      ],
+      [
+        "API-connected products",
+        "A Laravel API your website, app or partners can build on, documented and secure."
+      ]
+    ],
+    "workKicker": "06 / Selected work",
+    "workTitleA": "Live on the",
+    "workTitleB": "web",
+    "processKicker": "07 / Process",
+    "processTitleA": "How we",
+    "processTitleB": "work",
+    "processSub": "Four steps. You always know what is happening, what it costs, and what comes next.",
+    "stackKicker": "08 / Technology",
+    "stackTitleA": "Our",
+    "stackTitleB": "stack",
+    "stackSub": "Proven tools, chosen for the job. Laravel at the centre, everything else in its place.",
+    "faqKicker": "09 / FAQ",
+    "faqTitleA": "Questions,",
+    "faqTitleB": "answered",
+    "faqSub": "The things clients ask us before the first line of code.",
+    "posterA": "We build",
+    "posterB": "smarter",
+    "posterC": "together",
+    "posterSub": "We turn complex ideas into powerful digital experiences.",
+    "contactKicker": "10 / Contact",
+    "contactTitleA": "Have an idea?",
+    "contactTitleB": "Let's switch it",
+    "contactOn": "ON."
   },
   "form": {
     "name": "Your name",
